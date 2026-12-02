@@ -125,7 +125,9 @@ local function ApplyClassTrainerSkin()
     ClassTrainerCollapseAllButton:GetFontString():GwLockTextColor(GW.Colors.TextColors.LightHeader:GetRGB())
 
     ClassTrainerSkillIcon:GwStripTextures()
-    ClassTrainerSkillIcon:GwCreateBackdrop(GW.BackdropTemplates.DefaultWithColorableBorder, true)
+    -- 1.12 draws a backdrop background over the button's normal texture, which holds this icon, whatever the
+    -- frame levels: the border alone there
+    ClassTrainerSkillIcon:GwCreateBackdrop(GW.Vanilla and GW.BackdropTemplates.ColorableBorderOnly or GW.BackdropTemplates.DefaultWithColorableBorder, true)
     ClassTrainerSkillIcon.backdrop:SetBackdropBorderColor(GW.Colors.SkinColors.IconBorder:GetRGBA())
     hooksecurefunc("ClassTrainer_SetSelection", UpdateSkillIcon)
     ClassTrainerSkillName:GwSetFontTemplate(DAMAGE_TEXT_FONT, GW.Enum.TextSizeType.Normal)

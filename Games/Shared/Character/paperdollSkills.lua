@@ -102,8 +102,9 @@ function GW.UpdateSkills(self)
     local LastElement = nil
     local totlaHeight = 0
 
-    self.scroll.scrollchild:SetSize(self.scroll:GetSize())
-    self.scroll.scrollchild:SetWidth(self.scroll:GetWidth() - 20)
+    -- anchor-sized frames: GetSize on 1.12 reports the template size, the helper reads the edges
+    local scrollWidth, scrollHeight = GW.GetUnscaledSize(self.scroll)
+    self.scroll.scrollchild:SetSize(scrollWidth - 20, scrollHeight)
 
     for skillIndex = 1, GetNumSkillLines() do
         local skillInfo = GW.GetSkillLineInfo(skillIndex)
@@ -159,8 +160,9 @@ function GW.UpdateSkills(self)
         updateSkillItem(f)
         totlaHeight = totlaHeight + f:GetHeight()
     end
-    self.scroll.slider.thumb:SetHeight((self.scroll:GetHeight()/totlaHeight) * self.scroll.slider:GetHeight() )
-    self.scroll.slider:SetMinMaxValues (0,math.max(0,totlaHeight - self.scroll:GetHeight()))
+    local sliderHeight = GW.GetUnscaledHeight(self.scroll.slider)
+    self.scroll.slider.thumb:SetHeight(math.min(1, scrollHeight / math.max(totlaHeight, 1)) * sliderHeight)
+    self.scroll.slider:SetMinMaxValues(0, math.max(0, totlaHeight - scrollHeight))
 end
 
 function GW.LoadPDSkills(parent, fmMenu)
@@ -185,6 +187,12 @@ function GW.LoadPDSkills(parent, fmMenu)
         skillsFrame:RegisterEvent("TRADE_SKILL_UPDATE")
     end
     skillsFrame:SetScript("OnEvent", GW.UpdateSkills)
+    -- 1.12 measures a hidden frame by its template size, the list is sized again once it is laid out
+    if GW.Vanilla then
+        skillsFrame:HookScript("OnShow", function(self)
+            C_Timer.After(0, function() GW.UpdateSkills(self) end)
+        end)
+    end
 
     fmMenu:SetupBackButton(skillsFrame.backButton, CHARACTER .. ": " .. SKILLS)
 

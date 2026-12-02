@@ -54,6 +54,14 @@ local function Resize(popup)
         popup.acceptButton:SetPoint("TOPRIGHT", popup.cancelButton, "TOPLEFT", -10, 0)
     end
 
+    -- 1.12 does not wrap a font string by its left and right anchors (it stayed one line and was cut off);
+    -- it wraps at an explicit width (75 left and 15 right inset in the template)
+    if GW.Vanilla then
+        popup.string:SetWidth(popup:GetWidth() - 90)
+        popup.string:SetHeight(0)
+        popup.string:SetText(popup.string:GetText())
+    end
+
     local height = topPadding + popup.string:GetStringHeight()
     if popup.info.hasEditBox then
         height = height + spacingTextToInput + popup.input:GetHeight()
@@ -139,6 +147,9 @@ local function ShowPopup(info, data)
 
     SetUpPosition()
     popup:Show()
+    -- above other dialog strata frames that are already up (the installer's dimming): 1.12 does not raise a
+    -- frame on show, the popup stayed under it and could not be clicked
+    popup:Raise()
     Resize(popup)
     -- re-run once the text layout has settled; wrapped font strings can report a
     -- too small height on the frame they are shown

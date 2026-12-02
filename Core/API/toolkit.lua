@@ -1059,6 +1059,12 @@ local function Collect(widget)
     local index = metatable and metatable.__index
     if type(index) == "table" then
         methodTables[index] = true
+    elseif GW.WidgetMethodTable then
+        -- 1.12 (Vanilla flavor): one shared metatable with a C __index, see Games\Vanilla\Compat\widgets.lua
+        local shared = GW.WidgetMethodTable(widget)
+        if shared then
+            methodTables[shared] = true
+        end
     end
 end
 
@@ -1072,7 +1078,8 @@ Collect(GameFontNormal)
 -- the widget types that already exist
 local frame = EnumerateFrames()
 while frame do
-    if not frame:IsForbidden() then
+    -- frames of addons with their own class systems may lack the widget methods entirely
+    if not (frame.IsForbidden and frame:IsForbidden()) then
         Collect(frame)
     end
     frame = EnumerateFrames(frame)

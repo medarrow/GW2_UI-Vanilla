@@ -387,6 +387,9 @@ local function StyleQuestRow(title, questIndex)
         tag:SetText(GetZoneQuestCount(questIndex) or "")
         tag:SetTextColor(title.r, title.g, title.b)
         tag:SetPoint("RIGHT", title, "RIGHT", -4, 0)
+        -- a row that showed the compass quest before the list scrolled or collapsed
+        title.gwCompass:Hide()
+        title.gwCompassArrow:Hide()
         return
     end
     local questType, levelText = GetQuestTypeAndLevel(questIndex)
@@ -415,7 +418,7 @@ local function StyleQuestRow(title, questIndex)
         label = label .. " " .. GW.Colors.SkinColors.Disabled:WrapTextInColorCode("(" .. GW.CommaValue(xp) .. XP .. ")")
     end
     -- icon, level, title like the details
-    local onCompass = GwObjectivesNotification and GwObjectivesNotification.compassQuestID == questID
+    local onCompass = questID ~= nil and GwObjectivesNotification and GwObjectivesNotification.compassQuestID == questID
     -- blizzards count of group members on the quest sits below our icon, it moves into the text behind the icon
     local groupMates = title.groupMates or _G[title:GetName() .. "GroupMates"]
     local mates = groupMates and groupMates:GetText() or ""
@@ -751,6 +754,8 @@ end
 
 -- the npc model beside the log in our frames, the name above it and the text in a slim scroll frame
 local function SkinQuestModel()
+    -- Vanilla 1.12 has no npc model panel beside the log
+    if not QuestNPCModelTextFrame then return end
     -- clients without the model scene only get our background behind the text
     if not QuestModelScene then
         local width, height = QuestNPCModelTextFrame:GetSize()

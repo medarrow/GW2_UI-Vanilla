@@ -14,7 +14,7 @@
         </Anchors>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="border" file="Interface/AddOns/GW2_UI/textures/questview/border.png">
+                <Texture parentKey="border" file="Interface\AddOns\GW2_UI\textures\questview\border.png">
                     <Size x="1024" y="512"></Size>
                     <Anchors>
                         <Anchor point="center" x="0" y="0" />

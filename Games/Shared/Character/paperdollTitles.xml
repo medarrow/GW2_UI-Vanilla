@@ -5,7 +5,7 @@
         <Size x="200" y="32"/>
         <Layers>
             <Layer level="ARTWORK">
-                <Texture parentKey="zebra" file="Interface/AddOns/GW2_UI/textures/character/menu-bg.png">
+                <Texture parentKey="zebra" file="Interface\AddOns\GW2_UI\textures\character\menu-bg.png">
                     <Size x="32" y="32"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT"/>
@@ -57,9 +57,9 @@
                 <Anchors>
                     <Anchor point="LEFT" relativeKey="$parent.input" relativePoint="RIGHT" x="5" y="0"/>
                 </Anchors>
-                <NormalTexture file="Interface/AddOns/GW2_UI/textures/icons/mainmenumicrobutton-up.png"></NormalTexture>
-                <PushedTexture file="Interface/AddOns/GW2_UI/textures/icons/mainmenumicrobutton-down.png"></PushedTexture>
-                <HighlightTexture file="Interface/AddOns/GW2_UI/textures/icons/mainmenumicrobutton-down.png"></HighlightTexture>
+                <NormalTexture file="Interface\AddOns\GW2_UI\textures\icons\mainmenumicrobutton-up.png"></NormalTexture>
+                <PushedTexture file="Interface\AddOns\GW2_UI\textures\icons\mainmenumicrobutton-down.png"></PushedTexture>
+                <HighlightTexture file="Interface\AddOns\GW2_UI\textures\icons\mainmenumicrobutton-down.png"></HighlightTexture>
             </DropdownButton>
             <Frame parentKey="ScrollBox" inherits="WowScrollBoxList">
                 <Size x="210" y="480"></Size>

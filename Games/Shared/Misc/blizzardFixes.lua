@@ -9,7 +9,7 @@ function GW:FixBlizzardIssues()
         end
     end
 
-    if self.settings.general.fixGuildNewsSpam then
+    if self.settings.general.fixGuildNewsSpam and CommunitiesFrameGuildDetailsFrameNews then
         -- https://nga.178.com/read.php?tid=42399961
         local newsRequireUpdate, newsTimer
         CommunitiesFrameGuildDetailsFrameNews:SetScript("OnEvent", function(frame, event)

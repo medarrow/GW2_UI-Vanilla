@@ -6,7 +6,7 @@
         </Anchors>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="border" file="Interface/AddOns/GW2_UI/textures/questview/border.png">
+                <Texture parentKey="border" file="Interface\AddOns\GW2_UI\textures\questview\border.png">
                     <Size x="1024" y="512"></Size>
                     <Anchors>
                         <Anchor point="center" x="0" y="0" />
@@ -21,7 +21,7 @@
                 </Texture>
             </Layer>
             <Layer level="BACKGROUND" textureSubLevel="3">
-                <Texture file="Interface/AddOns/GW2_UI/textures/questview/overlay_top.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\questview\overlay_top.png">
                     <Size x="950" y="237"></Size>
                     <Anchors>
                         <Anchor point="center" x="0" y="119"/>
@@ -42,7 +42,7 @@
                 </Animations>
                 <Layers>
                     <Layer level="BACKGROUND" textureSubLevel="1">
-                        <Texture parentKey="mapBG" file="Interface/AddOns/GW2_UI/textures/questview/backgrounds/Misc/default" alpha="0">
+                        <Texture parentKey="mapBG" file="Interface\AddOns\GW2_UI\textures\questview\backgrounds\Misc\default" alpha="0">
                             <Size x="950" y="475"></Size>
                             <Anchors>
                                 <Anchor point="TOP"/>
@@ -146,7 +146,7 @@
                                         <Anchor point="TOP" relativePoint="TOP" x="0" y="0"/>
                                     </Anchors>
                                 </FontString>
-                                <Texture parentKey="inset" file="Interface/AddOns/GW2_UI/textures/questview/overlay_bottom.png">
+                                <Texture parentKey="inset" file="Interface\AddOns\GW2_UI\textures\questview\overlay_bottom.png">
                                     <Size x="952" y="475"></Size>
                                     <Anchors>
                                         <Anchor point="bottom" x="0" y="-1"/>

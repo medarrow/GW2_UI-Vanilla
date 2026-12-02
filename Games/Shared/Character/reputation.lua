@@ -293,6 +293,11 @@ local function UpdateDetailsData(self, details)
         g_selectionBehavior:SelectElementDataByPredicate(function(elementData)
             return elementData.factionIndex == selectedFactionIndex
         end)
+        -- ClassicAPI's ScrollBox lays the new rows out before the selection is restored and does not lay them
+        -- out again when the restored row grows, so the next row overlaps it
+        if GW.Vanilla then
+            self:FullUpdate(ScrollBoxConstants.UpdateImmediately)
+        end
     end
 end
 
@@ -752,8 +757,16 @@ local function status_SetValue(self)
 
     if v == max then
         self.spark:Hide()
+    elseif GW.Vanilla then
+        -- 1.12 sets the value before the bar is laid out (no width yet): the end of the fill texture is the spot
+        self.spark:ClearAllPoints()
+        self.spark:SetPoint("TOP", self, "TOP", 0, 0)
+        self.spark:SetPoint("BOTTOM", self, "BOTTOM", 0, 0)
+        self.spark:SetPoint("RIGHT", self:GetStatusBarTexture(), "RIGHT", 0, 0)
+        self.spark:SetWidth(width)
+        self.spark:Show()
     else
-        self.spark:SetPoint("RIGHT", self, "LEFT", self:GetWidth() * (v / max), 0)
+        self.spark:SetPoint("RIGHT", self, "LEFT", GW.GetUnscaledWidth(self) * (v / max), 0)
         self.spark:SetWidth(width)
         self.spark:Show()
     end

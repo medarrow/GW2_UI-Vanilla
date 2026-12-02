@@ -808,6 +808,16 @@ local function LoadSettingsProfileTab(container)
 
     -- Spec switch block
     GW.InititateProfileSpecSwitchSettings(profilesPage)
+    -- 1.12 has one talent group: no spec to switch profiles with, the block moves out and the list moves up
+    if GW.Vanilla then
+        local shift = 89
+        profilesPage.profileSpec:Hide()
+        profilesPage.resetToDefaultFrame:ClearAllPoints()
+        profilesPage.resetToDefaultFrame:SetPoint("TOPLEFT", profilesPage, "TOPLEFT", 5, -149 + shift)
+        profilesPage.ScrollBox:ClearAllPoints()
+        profilesPage.ScrollBox:SetPoint("TOPLEFT", profilesPage, "TOPLEFT", 5, -222 + shift)
+        profilesPage.ScrollBox:SetHeight(401 + shift)
+    end
 
     -- Reset to default card
     profilesPage.resetToDefaultFrame:SetScript("OnEnter", item_OnEnter)

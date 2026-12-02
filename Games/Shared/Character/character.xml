@@ -58,10 +58,10 @@
                 </Texture>
             </Layer>
             <Layer level="OVERLAY">
-                <Texture parentKey="arrow" file="Interface/AddOns/GW2_UI/textures/uistuff/arrowdown_down.png">
+                <Texture parentKey="arrow" file="Interface\AddOns\GW2_UI\textures\uistuff\arrowdown_down.png">
                     <Size x="28" y="28"></Size>
                 </Texture>
-                <Texture parentKey="arrow2" file="Interface/AddOns/GW2_UI/textures/uistuff/arrowdown_down.png" rotation="90">
+                <Texture parentKey="arrow2" file="Interface\AddOns\GW2_UI\textures\uistuff\arrowdown_down.png" rotation="90">
                     <Size x="28" y="28"></Size>
                 </Texture>
                 <FontString parentKey="name" text="Unknown" justifyH="LEFT">
@@ -84,10 +84,10 @@
                 <Anchors>
                     <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" relativeKey="$parent.name" x="0" y="0"></Anchor>
                 </Anchors>
-                <BarTexture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Layers>
                     <Layer level="BACKGROUND">
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                             <Anchors>
                                 <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-3" y="0"></Anchor>
                                 <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="3" y="0"></Anchor>
@@ -95,7 +95,7 @@
                         </Texture>
                     </Layer>
                     <Layer level="ARTWORK">
-                        <Texture name="$parentSpark" parentKey="spark" file="Interface\AddOns\GW2_UI\textures\uistuff/statusbar-spark-white.png">
+                        <Texture name="$parentSpark" parentKey="spark" file="Interface\AddOns\GW2_UI\textures\uistuff\statusbar-spark-white.png">
                             <Size x="10" y="4"></Size>
                             <Anchors>
                                 <Anchor point="RIGHT" relativePoint="LEFT" x="0" y="0"></Anchor>
@@ -124,9 +124,9 @@
                 <Anchors>
                     <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="0" y="0"></Anchor>
                 </Anchors>
-                <NormalTexture file="Interface/AddOns/GW2_UI/textures/uistuff/window-close-button-normal.png"/>
-                <PushedTexture file="Interface/AddOns/GW2_UI/textures/uistuff/window-close-button-hover.png"/>
-                <HighlightTexture file="Interface/AddOns/GW2_UI/textures/uistuff/window-close-button-hover.png"/>
+                <NormalTexture file="Interface\AddOns\GW2_UI\textures\uistuff\window-close-button-normal.png"/>
+                <PushedTexture file="Interface\AddOns\GW2_UI\textures\uistuff\window-close-button-hover.png"/>
+                <HighlightTexture file="Interface\AddOns\GW2_UI\textures\uistuff\window-close-button-hover.png"/>
             </Button>
         </Frames>
         <Scripts>
@@ -222,10 +222,10 @@
                         <Anchors>
                             <Anchor point="BOTTOM" relativePoint="BOTTOM" x="0" y="40"></Anchor>
                         </Anchors>
-                        <BarTexture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                        <BarTexture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                         <Layers>
                             <Layer level="BACKGROUND">
-                                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                                     <Anchors>
                                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-2" y="2"></Anchor>
                                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="2" y="-2"></Anchor>
@@ -233,7 +233,7 @@
                                 </Texture>
                             </Layer>
                             <Layer level="ARTWORK">
-                                <Texture name="$parentSpark" parentKey="spark" file="Interface\AddOns\GW2_UI\textures\uistuff/statusbar-spark-white.png">
+                                <Texture name="$parentSpark" parentKey="spark" file="Interface\AddOns\GW2_UI\textures\uistuff\statusbar-spark-white.png">
                                     <Size x="10" y="10"></Size>
                                     <Anchors>
                                         <Anchor point="RIGHT" relativePoint="LEFT" x="0" y="0"></Anchor>

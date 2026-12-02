@@ -22,5 +22,5 @@
     <Script file = "settingsWindowSettingsTab.lua"/>
     <Script file = "tagDesigner.lua"/>
 
-    <Include file = "panels/Load.xml"/>
+    <Include file = "panels\Load.xml"/>
 </Ui>

@@ -64,14 +64,14 @@
     <Frame name="GwButtonBorder" virtual="true">
         <Layers>
         <Layer level="BACKGROUND">
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixel.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixel.png">
                     <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-1" y="2"/>
                         <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT"  x="1" y="2"/>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixel.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixel.png">
                     <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="BOTTOMLEFT" relativePoint="BOTTOMLEFT" x="-1" y="-2"/>
@@ -79,14 +79,14 @@
                     </Anchors>
                     <TexCoords left="0" right="1" top="1" bottom="0" />
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixelvertical.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixelvertical.png">
                     <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="2" y="0"/>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="2" y="0"/>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixelvertical.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixelvertical.png">
                     <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-2" y="0"/>
@@ -100,20 +100,20 @@
 
     <Button name="GwStandardButton" text="" virtual="true">
         <Size x="128" y="24" />
-        <NormalTexture file="Interface/AddOns/GW2_UI/textures/uistuff/button.png"/>
-        <DisabledTexture file="Interface/AddOns/GW2_UI/textures/uistuff/button_disable.png"/>
+        <NormalTexture file="Interface\AddOns\GW2_UI\textures\uistuff\button.png"/>
+        <DisabledTexture file="Interface\AddOns\GW2_UI\textures\uistuff\button_disable.png"/>
         <NormalFont style="gw_button_font_black"/>
         <HighlightFont style="gw_button_font_black"/>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixel.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixel.png">
                     <Size x="318" y="2"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-1" y="2"/>
                         <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT"  x="1" y="2"/>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixel.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixel.png">
                     <Size x="318" y="2"/>
                     <Anchors>
                         <Anchor point="BOTTOMLEFT" relativePoint="BOTTOMLEFT" x="-1" y="-2"/>
@@ -121,14 +121,14 @@
                     </Anchors>
                     <TexCoords left="0" right="1" top="1" bottom="0" />
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixelvertical.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixelvertical.png">
                     <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="2" y="0"/>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="2" y="0"/>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/statusbarborderpixelvertical.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\statusbarborderpixelvertical.png">
                     <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-2" y="0"/>
@@ -138,7 +138,7 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="7">
-                <Texture parentKey="hover" file="Interface/AddOns/GW2_UI/textures/uistuff/button_hover.png">
+                <Texture parentKey="hover" file="Interface\AddOns\GW2_UI\textures\uistuff\button_hover.png">
                     <Anchors>
                         <Anchor point="LEFT" relativePoint="LEFT"/>
                         <Anchor point="TOP" relativePoint="TOP"/>
@@ -160,13 +160,13 @@
     </Button>
     <Button name="GwStandardButtonNoOutline" text="" virtual="true">
         <Size x="128" y="24" />
-        <NormalTexture file="Interface/AddOns/GW2_UI/textures/uistuff/button.png"/>
-        <DisabledTexture file="Interface/AddOns/GW2_UI/textures/uistuff/button_disable.png"/>
+        <NormalTexture file="Interface\AddOns\GW2_UI\textures\uistuff\button.png"/>
+        <DisabledTexture file="Interface\AddOns\GW2_UI\textures\uistuff\button_disable.png"/>
         <NormalFont style="gw_button_font_menu_light"/>
         <HighlightFont style="gw_button_font_menu_light"/>
         <Layers>
             <Layer level="ARTWORK" textureSubLevel="7">
-                <Texture parentKey="hover" file="Interface/AddOns/GW2_UI/textures/uistuff/button_hover.png">
+                <Texture parentKey="hover" file="Interface\AddOns\GW2_UI\textures\uistuff\button_hover.png">
                     <Anchors>
                         <Anchor point="LEFT" relativePoint="LEFT"/>
                         <Anchor point="TOP" relativePoint="TOP"/>
@@ -193,7 +193,7 @@
         <Size x="12" y="0"></Size>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="trackBG" file="Interface/AddOns/GW2_UI/textures/uistuff/scrollbg.png">
+                <Texture parentKey="trackBG" file="Interface\AddOns\GW2_UI\textures\uistuff\scrollbg.png">
                     <Anchors>
                         <Anchor point="TOPRIGHT" x="-3"></Anchor>
                         <Anchor point="BOTTOMRIGHT" x="-3"></Anchor>
@@ -209,7 +209,7 @@
                 </Anchors>
                 <Layers>
                     <Layer>
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/scrollbutton.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\scrollbutton.png">
                             <Size x="12" y="12"></Size>
                             <Anchors>
                                 <Anchor point="TOP" relativePoint="TOP"></Anchor>
@@ -230,7 +230,7 @@
                 </Anchors>
                 <Layers>
                     <Layer>
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/scrollbutton.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\scrollbutton.png">
                             <Size x="12" y="12"></Size>
                             <Anchors>
                                 <Anchor point="TOP" relativePoint="TOP"></Anchor>
@@ -248,7 +248,7 @@
         <Scripts>
             <OnValueChanged function="HybridScrollFrame_OnValueChanged"/>
         </Scripts>
-        <ThumbTexture parentKey="thumbTexture" file="Interface/AddOns/GW2_UI/textures/uistuff/scrollbarmiddle.png">
+        <ThumbTexture parentKey="thumbTexture" file="Interface\AddOns\GW2_UI\textures\uistuff\scrollbarmiddle.png">
             <Size x="12" y="100"/>
             <Anchors>
                 <Anchor point="TOP" relativePoint="TOP"></Anchor>
@@ -283,13 +283,13 @@
             </Texture>
             </Layer>
             <Layer level="BACKGROUND" textureSubLevel="2">
-                <Texture parentKey="BGLEFT" file="Interface/AddOns/GW2_UI/textures/bag/bagheader.png">
+                <Texture parentKey="BGLEFT" file="Interface\AddOns\GW2_UI\textures\bag\bagheader.png">
                 <Size x="512" y="64"></Size>
                     <Anchors>
                         <Anchor point="BOTTOMLEFT" relativePoint="BOTTOMLEFT" x="0" y="0" />
                     </Anchors>
                 </Texture>
-                <Texture parentKey="BGRIGHT" file="Interface/AddOns/GW2_UI/textures/bag/bagheader-right.png">
+                <Texture parentKey="BGRIGHT" file="Interface\AddOns\GW2_UI\textures\bag\bagheader-right.png">
                     <Size x="512" y="64"></Size>
                     <Anchors>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="0" y="0" />
@@ -303,9 +303,9 @@
          untainted, and the gamepad B clicks a button whose name ends in CloseButton -->
     <Button name="GwWindowCloseButtonTemplate" inherits="UIPanelCloseButton" virtual="true">
         <Size x="20" y="20" />
-        <NormalTexture file="Interface/AddOns/GW2_UI/textures/uistuff/window-close-button-normal.png"/>
-        <PushedTexture file="Interface/AddOns/GW2_UI/textures/uistuff/window-close-button-hover.png"/>
-        <HighlightTexture file="Interface/AddOns/GW2_UI/textures/uistuff/window-close-button-hover.png" alphaMode="BLEND"/>
+        <NormalTexture file="Interface\AddOns\GW2_UI\textures\uistuff\window-close-button-normal.png"/>
+        <PushedTexture file="Interface\AddOns\GW2_UI\textures\uistuff\window-close-button-hover.png"/>
+        <HighlightTexture file="Interface\AddOns\GW2_UI\textures\uistuff\window-close-button-hover.png" alphaMode="BLEND"/>
         <Scripts>
             <OnLoad inherit="append">
                 -- blizzards template has a fixed frame level of 510 on the modern clients
@@ -354,12 +354,12 @@
                     <Anchor point="RIGHT" relativeKey="$parent.valueText" relativePoint="LEFT" x="-8" y="0"/>
                 </Anchors>
                 <HitRectInsets left="0" right="0" top="-10" bottom="-10"/>
-                <ThumbTexture file="Interface/AddOns/GW2_UI/textures/uistuff/sliderhandle.png">
+                <ThumbTexture file="Interface\AddOns\GW2_UI\textures\uistuff\sliderhandle.png">
                     <Size x="16" y="16"/>
                 </ThumbTexture>
                 <Layers>
                     <Layer>
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/sliderbg.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\sliderbg.png">
                             <Anchors>
                                 <Anchor point="TOPLEFT" relativePoint="TOPLEFT"/>
                                 <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT"/>
@@ -391,12 +391,12 @@
                     <Anchor point="RIGHT" relativeKey="$parent.valueText" relativePoint="LEFT" x="-8" y="0"/>
                 </Anchors>
                 <HitRectInsets left="0" right="0" top="-10" bottom="-10"/>
-                <ThumbTexture file="Interface/AddOns/GW2_UI/textures/uistuff/sliderhandle.png">
+                <ThumbTexture file="Interface\AddOns\GW2_UI\textures\uistuff\sliderhandle.png">
                     <Size x="16" y="16"/>
                 </ThumbTexture>
                 <Layers>
                     <Layer>
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/sliderbg.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\sliderbg.png">
                             <Anchors>
                                 <Anchor point="TOPLEFT" relativePoint="TOPLEFT"/>
                                 <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT"/>
@@ -416,7 +416,7 @@
         </Anchors>
         <Layers>
             <Layer level="BACKGROUND" textureSubLevel="0">
-                <Texture parentKey="background" file="Interface/AddOns/GW2_UI/textures/bag/bagleftpanel.png">
+                <Texture parentKey="background" file="Interface\AddOns\GW2_UI\textures\bag\bagleftpanel.png">
                 <Size x="40" y="512"/>
                 <Anchors>
                     <Anchor point="TOPRIGHT" relativePoint="TOPLEFT" x="0" y="0" />

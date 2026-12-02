@@ -152,9 +152,12 @@ local function Money_OnEnter(self)
         GameTooltip:AddDoubleLine(L["Warband:"], FormatMoneyForChat(warbandGold), 1, 1, 1, 1, 1, 1)
     end
 
-    GameTooltip:AddLine(" ")
-    UpdateMarketPrice()
-    GameTooltip:AddDoubleLine(TOKEN_FILTER_LABEL .. ":", FormatMoneyForChat(C_WowTokenPublic.GetCurrentMarketPrice() or 0), 0, 0.8, 1, 1, 1, 1)
+    -- no WoW Token on 1.12
+    if C_WowTokenPublic then
+        GameTooltip:AddLine(" ")
+        UpdateMarketPrice()
+        GameTooltip:AddDoubleLine(TOKEN_FILTER_LABEL .. ":", FormatMoneyForChat(C_WowTokenPublic.GetCurrentMarketPrice() or 0), 0, 0.8, 1, 1, 1, 1)
+    end
 
     local grayValue = GetGraysValue()
     if grayValue > 0 then

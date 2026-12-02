@@ -272,7 +272,8 @@ end
 local function UpdateButtonSide()
     local side = GW.settings.minimap.buttonSide
     if side == "AUTO" then
-        side = Minimap:GetCenter() > UIParent:GetRight() / 2 and "LEFT" or "RIGHT"
+        -- the minimap has no position yet while its mover is first set up
+        side = (Minimap:GetCenter() or 0) > UIParent:GetRight() / 2 and "LEFT" or "RIGHT"
     end
     setMinimapButtons(side)
 end
@@ -958,8 +959,8 @@ function GW.LoadMinimap()
     hooksecurefunc(GwMapFPS, "SetAlpha", UpdateMinimapFpsTicker)
     GW.ToogleMinimapFpsLable()
 
-    -- the modern clients have no layers
-    if not GW.isModern then
+    -- the modern clients have no layers, neither has 1.12
+    if not GW.isModern and not GW.Vanilla then
         CreateLayerLabel()
     end
 

@@ -26,6 +26,16 @@ local function SkinGreetingButton(button)
 
     local name = button:GetName()
     local icon = button.Icon or (name and _G[name .. "QuestIcon"])
+    if not icon then
+        -- 1.12: the bullet is an unnamed texture of the button
+        for _, region in ipairs({button:GetRegions()}) do
+            if region:GetObjectType() == "Texture" and region ~= button:GetHighlightTexture() then
+                icon = region
+                break
+            end
+        end
+        if not icon then return end
+    end
     icon:ClearAllPoints()
     icon:SetPoint("TOPLEFT", button, "TOPLEFT", 4, 2)
     icon:SetSize(16, 16)

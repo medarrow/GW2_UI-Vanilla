@@ -15,13 +15,13 @@
                     </Anchors>
                     <TexCoords left="0" right="0.828" top="0.332" bottom="0.664"/>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="10"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-66"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="5"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-76"></Anchor>
@@ -37,7 +37,7 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="3">
-                <Texture parentKey="iconbg" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png">
+                <Texture parentKey="iconbg" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png">
                     <Size x="20" y="40"></Size>
                     <Color r="0" b="0" g="0" a="0.8"></Color>
                     <Anchors>
@@ -76,7 +76,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="powerbar" name="$parentPowerBar" defaultValue="1" minValue="0" maxValue="1" inherits="GwStatusBarTemplate">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Size x="65" y="3"/>
                  <Anchors>
                     <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="1" y="-77"></Anchor>
@@ -105,13 +105,13 @@
                     </Anchors>
                     <TexCoords left="0" right="0.828" top="0.332" bottom="0.664"/>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="10"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-66"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="5"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-76"></Anchor>
@@ -127,7 +127,7 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="3">
-                <Texture parentKey="iconbg" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png">
+                <Texture parentKey="iconbg" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png">
                     <Size x="20" y="40"></Size>
                     <Color r="0" b="0" g="0" a="0.8"></Color>
                     <Anchors>
@@ -166,7 +166,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="powerbar" name="$parentPowerBar" defaultValue="1" minValue="0" maxValue="1" inherits="GwStatusBarTemplate">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Size x="65" y="3"/>
                  <Anchors>
                     <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="1" y="-77"></Anchor>
@@ -188,13 +188,13 @@
         </Anchors>
         <Layers>
             <Layer level="ARTWORK">
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="10"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-9"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="3"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-19"></Anchor>
@@ -219,7 +219,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="powerbar" name="$parentPowerBar" defaultValue="1" minValue="0" maxValue="1" inherits="GwStatusBarTemplate">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Size x="65" y="3"/>
                  <Anchors>
                     <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="1" y="-19"></Anchor>
@@ -241,13 +241,13 @@
         </Anchors>
         <Layers>
             <Layer level="ARTWORK">
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="10"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-9"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                     <Size x="67" y="3"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0" y="-19"></Anchor>
@@ -272,7 +272,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="powerbar" name="$parentPowerBar" defaultValue="1" minValue="0" maxValue="1" inherits="GwStatusBarTemplate">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Size x="65" y="3"/>
                  <Anchors>
                     <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="1" y="-19"></Anchor>

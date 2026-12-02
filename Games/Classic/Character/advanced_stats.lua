@@ -410,7 +410,7 @@ local ROW_HEIGHT = 17
 local SECTION_HEIGHT = 26
 
 local function Percent(value)
-    return format("%.2F%%", value)
+    return format("%.2f%%", value)
 end
 
 -- the sections fit the class, rows are a label and a function for their value
@@ -440,9 +440,9 @@ local function GetSections()
     }})
     if UnitPowerMax("player", Enum.PowerType.Mana) > 0 then
         tinsert(sections, {MANA_REGEN, {
-            {ITEM_MOD_POWER_REGEN0_SHORT .. " (" .. HELPFRAME_ITEM_TITLE .. ")", function() return format("%.2F", GetMP5FromItems()) end},
-            {ITEM_MOD_POWER_REGEN0_SHORT .. " (" .. PLAYERSTAT_SPELL_COMBAT .. ")", function() return format("%.2F", GetMP5WhileCasting()) end},
-            {ITEM_MOD_POWER_REGEN0_SHORT .. " (" .. ITEM_MOD_SPIRIT_SHORT .. ")", function() return format("%.2F", GetMP5FromSpirit()) end},
+            {ITEM_MOD_POWER_REGEN0_SHORT .. " (" .. HELPFRAME_ITEM_TITLE .. ")", function() return format("%.2f", GetMP5FromItems()) end},
+            {ITEM_MOD_POWER_REGEN0_SHORT .. " (" .. PLAYERSTAT_SPELL_COMBAT .. ")", function() return format("%.2f", GetMP5WhileCasting()) end},
+            {ITEM_MOD_POWER_REGEN0_SHORT .. " (" .. ITEM_MOD_SPIRIT_SHORT .. ")", function() return format("%.2f", GetMP5FromSpirit()) end},
         }})
     end
     tinsert(sections, {STAT_CATEGORY_SPELL, {
@@ -452,9 +452,9 @@ local function GetSections()
         {MISS_CHANCE_BOSS, function() return Percent(SpellMissChance(17)) end},
     }})
     -- one row per school: damage and crit
-    local bonus = {{BONUS_HEALING, function() return format("%.2F", GetSpellBonusHealing()) end}}
+    local bonus = {{BONUS_HEALING, function() return format("%.2f", GetSpellBonusHealing()) end}}
     for _, info in ipairs(SPELL_SCHOOLS) do
-        tinsert(bonus, {info.label, function() return format("%.2F  %s", GetSpellDmg(info.school), Percent(GetSpellCrit(info.school))) end})
+        tinsert(bonus, {info.label, function() return format("%.2f  %s", GetSpellDmg(info.school), Percent(GetSpellCrit(info.school))) end})
     end
     tinsert(sections, {SPELL_BONUS, bonus})
     return sections

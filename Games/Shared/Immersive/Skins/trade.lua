@@ -17,7 +17,9 @@ local function SkinTradeItem(prefix)
     button:GwStyleButton()
     icon:GwSetInside(button)
     GW.HandleIcon(icon, true, GW.BackdropTemplates.ColorableBorderOnly)
-    GW.HandleIconBorder(button.IconBorder, icon.backdrop, GW.Colors.SkinColors.IconBorder)
+    if button.IconBorder then -- not on Vanilla 1.12
+        GW.HandleIconBorder(button.IconBorder, icon.backdrop, GW.Colors.SkinColors.IconBorder)
+    end
 end
 
 local function ApplyTradeSkin()
@@ -41,11 +43,13 @@ local function ApplyTradeSkin()
 
     for _, name in ipairs(INSETS) do
         local inset = _G[name]
-        inset:GwStripTextures()
-        if inset.NineSlice then
-            inset.NineSlice:Hide()
+        if inset then -- the insets are missing on Vanilla 1.12
+            inset:GwStripTextures()
+            if inset.NineSlice then
+                inset.NineSlice:Hide()
+            end
+            GW.AddDetailsBackground(inset)
         end
-        GW.AddDetailsBackground(inset)
     end
 
     for i = 1, MAX_TRADE_ITEMS do
@@ -58,11 +62,23 @@ local function ApplyTradeSkin()
     for _, name in ipairs(HIGHLIGHTS) do
         for _, part in ipairs({"Top", "Middle", "Bottom"}) do
             _G[name .. part]:SetColorTexture(r, g, b, 0.2)
+            if GW.Vanilla then -- the colour texture keeps alpha 1 on Vanilla 1.12
+                _G[name .. part]:SetAlpha(0.2)
+            end
         end
     end
 
     -- the names sit in the header by default, they move above their money row
-    for nameText, inset in pairs({[TradeFramePlayerNameText] = TradePlayerInputMoneyInset, [TradeFrameRecipientNameText] = TradeRecipientMoneyInset}) do
+    if GW.Vanilla then
+        GW.VanillaTrimWindow(TradeFrame, 30, 45)
+        for nameText, column in pairs({[TradeFramePlayerNameText] = TradeHighlightPlayer, [TradeFrameRecipientNameText] = TradeHighlightRecipient}) do
+            nameText:SetTextColor(GW.Colors.TextColors.LightHeader:GetRGB())
+            nameText:SetJustifyH("LEFT")
+            nameText:ClearAllPoints()
+            nameText:SetPoint("TOPLEFT", TradeFrame, "TOPLEFT", column == TradeHighlightPlayer and 26 or 194, -50)
+        end
+    end
+    for nameText, inset in pairs(GW.Vanilla and {} or {[TradeFramePlayerNameText] = TradePlayerInputMoneyInset, [TradeFrameRecipientNameText] = TradeRecipientMoneyInset}) do
         nameText:SetTextColor(GW.Colors.TextColors.LightHeader:GetRGB())
         nameText:SetJustifyH("LEFT")
         nameText:ClearAllPoints()
@@ -71,7 +87,12 @@ local function ApplyTradeSkin()
     end
 
     local moneyInput = TradePlayerInputMoneyFrame
-    if moneyInput and not moneyInput:IsForbidden() then
+    if moneyInput and moneyInput.gold == nil then -- Vanilla 1.12 names the boxes only
+        moneyInput.gold = _G["TradePlayerInputMoneyFrameGold"]
+        moneyInput.silver = _G["TradePlayerInputMoneyFrameSilver"]
+        moneyInput.copper = _G["TradePlayerInputMoneyFrameCopper"]
+    end
+    if moneyInput and moneyInput.gold and not moneyInput:IsForbidden() then
         GW.AddEditBoxBackground(moneyInput.gold, 5, 0, 0)
         -- the classic coins hang right of the box, the newer template draws them inside
         local coinOffset = not moneyInput.silver.coinAtlas and -10 or 0

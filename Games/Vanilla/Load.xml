@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- Vanilla 1.12.1 + ClassicAPI: flavor overrides, loaded after the shared and Classic files -->
+    <Script file="vanilla.lua"/>
+    <Script file="skins.lua"/>
+    <Script file="dialogKeys.lua"/>
+</Ui>

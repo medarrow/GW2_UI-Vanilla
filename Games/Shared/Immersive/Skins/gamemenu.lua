@@ -112,7 +112,58 @@ local function applyButtonStyle(b)
     end
 end
 
+-- Vanilla 1.12: fixed buttons in a dialog box, no button pool; our settings button goes above "Return to Game"
+local function SkinMainMenuVanilla()
+    GameMenuFrame:GwStripTextures()
+    for _, c in pairs({GameMenuFrame:GetRegions()}) do
+        if c:GetObjectType() == "FontString" then
+            c:Hide()
+        end
+    end
+    local tex = GameMenuFrame:CreateTexture(nil, "BACKGROUND")
+    tex:SetPoint("TOP", GameMenuFrame, "TOP", 0, -30)
+    tex:SetPoint("BOTTOM", GameMenuFrame, "BOTTOM", 0, -30)
+    tex:SetWidth(286)
+    tex:SetTexture("Interface/AddOns/GW2_UI/textures/uistuff/mainmenubg.png")
+    GameMenuFrame:SetScale(0.9)
+
+    local settingsButton = CreateFrame("Button", "GW2_UI_SettingsButton", GameMenuFrame, "GameMenuButtonTemplate")
+    settingsButton:SetText(format(("*%s|r"):gsub("*", GW.Gw2Color), GW.addonName))
+    settingsButton:SetScript("OnClick", ToggleGw2Settings)
+
+    for _, button in next, { GameMenuFrame:GetChildren() } do
+        if button.IsObjectType and button:IsObjectType("Button") then
+            applyButtonStyle(button)
+        end
+    end
+
+    local continue = GameMenuButtonContinue
+    if continue then
+        local _, above = continue:GetPoint(1)
+        settingsButton:ClearAllPoints()
+        settingsButton:SetPoint("TOP", above or GameMenuButtonQuit, "BOTTOM", 0, -16)
+        continue:ClearAllPoints()
+        continue:SetPoint("TOP", settingsButton, "BOTTOM", 0, -1)
+    end
+
+    -- the frame grows with the buttons the client shows
+    local function FitHeight()
+        local top, lowest = GameMenuFrame:GetTop(), nil
+        if not top then return end
+        for _, button in next, { GameMenuFrame:GetChildren() } do
+            if button:IsShown() and button:IsObjectType("Button") and button:GetBottom() then
+                lowest = lowest and math.min(lowest, button:GetBottom()) or button:GetBottom()
+            end
+        end
+        if lowest then
+            GameMenuFrame:SetHeight(top - lowest + 20)
+        end
+    end
+    GameMenuFrame:HookScript("OnShow", FitHeight)
+end
+
 local function SkinMainMenu()
+    if GW.Vanilla then return SkinMainMenuVanilla() end
     local r = {GameMenuFrame:GetRegions()}
     for _, c in pairs(r) do
         if c:GetObjectType() == "FontString" then

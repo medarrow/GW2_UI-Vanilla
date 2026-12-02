@@ -185,6 +185,33 @@ local function mover_SavePosition(self, x, y)
     pos.yOfs = y
 end
 
+-- 1.12 does not run a CLICK binding on a hidden button, and the secure click button sits hidden in the window.
+-- It also hands "UNKNOWN" instead of the named button to OnClick, so every window action gets its own shown,
+-- invisible proxy on UIParent that clicks the secure button with that name
+local function GetBindingClickTarget(click)
+    if not GW.Vanilla then
+        return "GwCharacterWindowClick:" .. click
+    end
+    local name = "GwCharacterWindowKey" .. click
+    if not _G[name] then
+        local proxy = CreateFrame("Button", name, UIParent)
+        proxy:SetWidth(1)
+        proxy:SetHeight(1)
+        proxy:SetPoint("TOPLEFT", UIParent, "TOPLEFT", -10, 10)
+        proxy:EnableMouse(false)
+        proxy:SetScript("OnClick", function()
+            local secure = GwCharacterWindowClick
+            local onClick = secure and secure:GetScript("OnClick")
+            if onClick then
+                onClick(secure, click)
+            end
+        end)
+        proxy:Show()
+    end
+    -- ClassicAPI runs only the "CLICK frame:button" form
+    return name .. ":LeftButton"
+end
+
 local function click_OnEvent(self, event, windowsList)
     if event ~= "UPDATE_BINDINGS" then
         return
@@ -197,10 +224,10 @@ local function click_OnEvent(self, event, windowsList)
             for key, click in pairs(win.Bindings) do
                 local keyBind, keyBind2 = GetBindingKey(key)
                 if keyBind then
-                    SetOverrideBinding(self, false, keyBind, "CLICK GwCharacterWindowClick:" .. click)
+                    SetOverrideBinding(self, false, keyBind, "CLICK " .. GetBindingClickTarget(click))
                 end
                 if keyBind2 then
-                    SetOverrideBinding(self, false, keyBind2, "CLICK GwCharacterWindowClick:" .. click)
+                    SetOverrideBinding(self, false, keyBind2, "CLICK " .. GetBindingClickTarget(click))
                 end
             end
         end
@@ -311,7 +338,7 @@ local function LoadCharacterWindowBase(secureOnClick, secureOnAttributeChanged, 
 
         heroFrameLeft, heroFrameTop = frame:GetLeft(), frame:GetTop()
         heroFrameNormalScale = frame:GetScale()
-        heroFrameX, heroFrameY = heroFrameLeft, heroFrameTop - (UIParent:GetHeight() / heroFrameNormalScale)
+        heroFrameX, heroFrameY = heroFrameLeft, heroFrameTop - (GW.GetUnscaledHeight(UIParent) / heroFrameNormalScale)
         heroFrameEffectiveScale = frame:GetEffectiveScale()
         if heroFrameEffectiveScale == 0 then
             heroFrameEffectiveScale = UIParent:GetEffectiveScale()

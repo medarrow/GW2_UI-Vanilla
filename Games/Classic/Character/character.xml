@@ -145,10 +145,10 @@
                         </Scripts>
                     </Frame>
                 </Frames>
-                <BarTexture name="$parentBar" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture name="$parentBar" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Layers>
                     <Layer level="BACKGROUND">
-                        <Texture parentKey="border" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                        <Texture parentKey="border" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                             <Anchors>
                                 <Anchor point="TOPLEFT" x="-3" y="3"></Anchor>
                                 <Anchor point="BOTTOMRIGHT" x="3" y="-3"></Anchor>

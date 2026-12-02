@@ -104,6 +104,18 @@ local CLASSES = {
 
 local model, itemStacks, itemClasses, itemSortKeys
 
+-- 1.12 (ClassicAPI) resolves widget methods on the main Lua thread, so tooltip scans inside the sort
+-- coroutine fail ("Attempt to find 'this' in non-table value"). There the coroutine hands such calls to the
+-- OnUpdate driver, which runs them and resumes with the results.
+local MAIN_CALL = {}
+local insideProcess = false -- set by the OnUpdate driver while the sort coroutine runs (Lua 5.0 has no coroutine.running)
+local function OnMainThread(fn, a, b)
+    if GW.Vanilla and insideProcess then
+        return coroutine.yield(MAIN_CALL, fn, a, b)
+    end
+    return fn(a, b)
+end
+
 do
     local f = CreateFrame"Frame"
 
@@ -134,11 +146,24 @@ do
         f:Show()
     end
 
+    -- 1.12 servers answer item moves slowly: moving every frame left the last moved item locked
+    local throttle, waited = GW.Vanilla and 0.15 or 0, 0
     f:SetScript("OnUpdate", function(_, arg1)
+        waited = waited + (arg1 or 0)
+        if waited < throttle then return end
+        waited = 0
         if coroutine.status(process) == "suspended" then
             suspended = true
             -- resume swallows errors, the error log should show them
-            local ok, err = coroutine.resume(process)
+            insideProcess = true
+            local ok, err, fn, a, b = coroutine.resume(process)
+            while ok and err == MAIN_CALL do
+                insideProcess = false
+                local r1, r2 = fn(a, b)
+                insideProcess = true
+                ok, err, fn, a, b = coroutine.resume(process, r1, r2)
+            end
+            insideProcess = false
             if not ok then
                 geterrorhandler()(err)
             end
@@ -379,7 +404,8 @@ function ContainerClass(container)
     if container ~= 0 and container ~= BANK_CONTAINER then
         -- by item id: the names of the special bags are often not loaded after login,
         -- the first sort would miss them and the next one sort differently
-        local bagItemID = GetInventoryItemID("player", C_Container.ContainerIDToInventoryID(container))
+        local invSlot = C_Container.ContainerIDToInventoryID(container)
+        local bagItemID = invSlot and GetInventoryItemID("player", invSlot)
         for class, info in pairs(CLASSES) do
             if tContains(info.containers, bagItemID) then
                 return class
@@ -392,12 +418,19 @@ function Item(container, position)
     local link = C_Container.GetContainerItemLink(container, position)
     if link then
         local _, _, itemID, enchantID, suffixID, uniqueID = strfind(link, "item:(%d+):(%d*):%d*:%d*:%d*:%d*:(%-?%d*):(%-?%d*)")
+        if not itemID then
+            -- 1.12 links only have item:id:enchant:suffix:unique
+            _, _, itemID, enchantID, suffixID, uniqueID = strfind(link, "item:(%d+):?(%d*):?(%-?%d*):?(%-?%d*)")
+        end
         itemID = tonumber(itemID)
+        if not itemID then
+            return false
+        end
         local itemName, _, quality, _, _, _, _, stack, slot, _, sellPrice, classId, subClassId, bindType = C_Item.GetItemInfo("item:" .. itemID)
         if not itemName then
             return false
         end
-        local charges, conjured = TooltipInfo(container, position)
+        local charges, conjured = OnMainThread(TooltipInfo, container, position)
         -- bound and use effect from the api, the tooltip can still miss lines on the first bank open
         local soulbound = C_Container.GetContainerItemInfo(container, position).isBound
         local usable = C_Item.GetItemSpell(itemID) ~= nil

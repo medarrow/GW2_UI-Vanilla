@@ -227,6 +227,10 @@ local function setButtonPosition(frame)
     local bottom = frame.isDocked and 0 or (editbox:GetHeight() - (isRight and 0 or 8))
     frame.Container:SetPoint("BOTTOMRIGHT", editBoxRight, "BOTTOMRIGHT", 0, bottom)
 
+    -- 1.12 has one edit box for all windows: it stays under the main window, the last window set up would
+    -- take it otherwise
+    if GW.Vanilla and frame ~= ChatFrame1 then return end
+
     editbox:ClearAllPoints()
     if isRight then
         editbox:SetPoint("TOPLEFT", frame.Background, "BOTTOMLEFT", 0, 0)

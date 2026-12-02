@@ -87,7 +87,7 @@
                 </FontString>
             </Layer>
             <Layer level="HIGHLIGHT">
-                <Texture parentKey="hover" file="Interface/AddOns/GW2_UI/textures/character/menu-hover.png">
+                <Texture parentKey="hover" file="Interface\AddOns\GW2_UI\textures\character\menu-hover.png">
                     <Anchors>
                         <Anchor point="TOPLEFT" x="34" y="0"/>
                         <Anchor point="BOTTOMRIGHT" x="0" y="0"/>

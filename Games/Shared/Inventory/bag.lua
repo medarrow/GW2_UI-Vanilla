@@ -76,7 +76,8 @@ end
 -- slot for the reagent bag, nothing for the backpack and the keyring
 local function getHeaderBagItemID(headerIndex)
     if headerIndex >= 1 and headerIndex <= NUM_BAG_SLOTS then
-        return GetInventoryItemID("player", (GetInventorySlotInfo("Bag" .. headerIndex - 1 .. "Slot")))
+        local slot = GetInventorySlotInfo("Bag" .. headerIndex - 1 .. "Slot") or C_Container.ContainerIDToInventoryID(headerIndex)
+        return slot and GetInventoryItemID("player", slot)
     elseif HAS_REAGENT_BAG and headerIndex == REAGENT_HEADER then
         return GetInventoryItemID("player", (GetInventorySlotInfo("ReagentBag0Slot")))
     end
@@ -1156,6 +1157,24 @@ local function LoadBag(helpers)
     hooksecurefunc("CloseBackpack", hookCloseBackpack)
     hooksecurefunc("ToggleBackpack", hookToggleBackpack)
     hooksecurefunc("ToggleAllBags", hookToggleBackpack)
+    -- 1.12 OpenAllBags only toggles when blizzards (hidden) container frames are closed: the first press opens
+    -- them along with ours, the second only closes them and returns, so our bags needed two presses to close
+    if GW.Vanilla then
+        local blizzardOpenAllBags = OpenAllBags
+        local running = false
+        OpenAllBags = function(forceOpen)
+            if running then return end
+            running = true
+            if GwBagFrame:IsShown() and not forceOpen then
+                pcall(CloseAllBags)
+                setBagShown(false)
+            else
+                pcall(blizzardOpenAllBags, forceOpen)
+                setBagShown(true)
+            end
+            running = false
+        end
+    end
     local bindings = GW.isModern and {"TOGGLEBACKPACK", "TOGGLEREAGENTBAG1", "TOGGLEBAG1", "TOGGLEBAG2", "TOGGLEBAG3", "TOGGLEBAG4"} or {"TOGGLEBAG1", "TOGGLEBAG2", "TOGGLEBAG3", "TOGGLEBAG4"}
     for _, b in pairs(bindings) do
         local key = GetBindingKey(b)

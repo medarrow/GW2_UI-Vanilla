@@ -61,7 +61,7 @@ end
 -- where a frame sits on the screen, from its anchor and the size of its mover; size and offsets are in the scale
 -- of the mover
 local function GetScreenRect(point, mover)
-    local screenWidth, screenHeight = UIParent:GetSize()
+    local screenWidth, screenHeight = GW.GetUnscaledSize(UIParent)
     local scale = mover:GetEffectiveScale() / UIParent:GetEffectiveScale()
     local width, height = mover:GetWidth() * scale, mover:GetHeight() * scale
     local x = point.relativePoint:find("LEFT") and 0 or point.relativePoint:find("RIGHT") and screenWidth or screenWidth / 2
@@ -130,7 +130,7 @@ local function ShowCard(sender, name, frames, own)
     card.title:SetText(format(L["Layout of %s"], Ambiguate(sender, "short")))
     card.info:SetText(name)
 
-    local screenWidth, screenHeight = UIParent:GetSize()
+    local screenWidth, screenHeight = GW.GetUnscaledSize(UIParent)
     local scale = math.min(SKETCH_WIDTH / screenWidth, SKETCH_HEIGHT / screenHeight)
     card.sketch:SetSize(screenWidth * scale, screenHeight * scale)
     for _, box in ipairs(card.boxes) do

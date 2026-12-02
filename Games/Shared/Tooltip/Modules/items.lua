@@ -100,6 +100,10 @@ local function OnItemTooltip(tooltip, data)
         for i = 1, math.max(1, #counts) do
             tooltip:AddDoubleLine(i == 1 and idText or " ", counts[i] or " ")
         end
+        -- 1.12 sizes a tooltip on Show only: lines added after it (the vendor's tooltip) stuck out of the frame
+        if GW.Vanilla then
+            tooltip:Show()
+        end
     end
 
     AddKeystoneAffixes(tooltip, link)

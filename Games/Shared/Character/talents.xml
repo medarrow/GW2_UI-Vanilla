@@ -199,8 +199,8 @@
                                 <Anchors>
                                     <Anchor point="RIGHT" relativePoint="RIGHT" x="0"/>
                                 </Anchors>
-                                <NormalTexture file="Interface/AddOns/GW2_UI/textures/uistuff/checkbox.png"/>
-                                <CheckedTexture file="Interface/AddOns/GW2_UI/textures/uistuff/checkboxchecked.png"/>
+                                <NormalTexture file="Interface\AddOns\GW2_UI\textures\uistuff\checkbox.png"/>
+                                <CheckedTexture file="Interface\AddOns\GW2_UI\textures\uistuff\checkboxchecked.png"/>
                             </CheckButton>
                         </Frames>
                     </Button>

@@ -39,15 +39,24 @@ local function talentBunnton_OnEnter(self)
     self.UpdateTooltip = talentBunnton_OnEnter
 end
 
+-- the grid slot of a button in its tree; 1.12 gives the tree no size until it is laid out, so the slot is
+-- placed again from the tree update once the size is known
+local function PlaceTalentButton(talentButton, container)
+    local w, h = GW.GetUnscaledSize(container)
+    if not w or w <= 0 or (talentButton.gwPlacedWidth == w and talentButton.gwPlacedHeight == h) then return end
+    talentButton.gwPlacedWidth, talentButton.gwPlacedHeight = w, h
+    local x = (w / NUM_COLUMNS) * (talentButton.gwIndex - 1)
+    local y = (h / Data.NumTiers) * (talentButton.gwRow - 1)
+    talentButton:ClearAllPoints()
+    talentButton:SetPoint("TOPLEFT", container, "TOPLEFT", x + (talentButton:GetWidth() / 4), -(y + (talentButton:GetHeight() / 4)))
+end
+
 local function hookTalentButton(talentButton, container, row, index)
-    local w = container:GetWidth()
-    local h = container:GetHeight()
-    local x = (w / NUM_COLUMNS) * (index - 1)
-    local y = (h / Data.NumTiers) * (row - 1)
+    talentButton.gwRow, talentButton.gwIndex = row, index
 
     talentButton:RegisterForClicks("AnyUp")
     talentButton:SetAttribute("useOnKeyDown", false)
-    talentButton:SetPoint("TOPLEFT", container, "TOPLEFT", x + (talentButton:GetWidth() / 4), -(y + (talentButton:GetHeight() / 4)))
+    PlaceTalentButton(talentButton, container)
 
     talentButton:SetScript("OnEnter", talentBunnton_OnEnter)
     talentButton:SetScript("OnLeave", GameTooltip_Hide)
@@ -113,8 +122,7 @@ end
 
 local function drawLegacyLine(path, container, teir, column, requirementsMet)
     local treeContainer = container.treeContainer
-    local w = treeContainer:GetWidth()
-    local h = treeContainer:GetHeight()
+    local w, h = GW.GetUnscaledSize(treeContainer)
     local cTeir = teir
     local cCol = column
 
@@ -297,6 +305,10 @@ local function updateTalentTrees(self)
         container.info.icon:SetTexture(icon)
         container.info.title:SetText(name)
         container.info.points:SetText(pointsSpent)
+
+        for _, button in ipairs(container.buttons) do
+            PlaceTalentButton(button, container.treeContainer)
+        end
 
         for i = 1, Data.GetNumTalents(f, isPetTalents) do
             local talent = Data.GetTalent(f, i, isPetTalents, openSpec, treePoints)
@@ -494,6 +506,22 @@ local function LoadTalents(tabContainer)
         if InCombatLockdown() then return end
         loadTalentsFrames(talentFrame)
         updateTalentTrees(talentFrame)
+        -- 1.12 lays the trees out after OnShow: on the first open they have no size yet and every button stays
+        -- on the first slot, so the trees are updated again once they have one (a few frames at most)
+        if GW.Vanilla then
+            local tries = 0
+            local function placeWhenSized()
+                tries = tries + 1
+                local first = talentFrame.container and talentFrame.container[1]
+                local width = first and GW.GetUnscaledSize(first.treeContainer)
+                if width and width > 0 then
+                    if talentFrame:IsShown() then updateTalentTrees(talentFrame) end
+                elseif tries < 10 then
+                    C_Timer.After(0, placeWhenSized)
+                end
+            end
+            C_Timer.After(0, placeWhenSized)
+        end
     end)
     if ToggleTalentFrame then
         hooksecurefunc("ToggleTalentFrame", function()

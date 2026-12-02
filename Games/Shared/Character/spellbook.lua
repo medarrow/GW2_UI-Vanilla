@@ -626,7 +626,7 @@ local function resetSpellbookPages(self)
 end
 
 local function buildSubSpellName(spellIndex, isPet, specName, isPassive, subSpellName)
-    if subSpellName ~= "" then
+    if subSpellName and subSpellName ~= "" then
         return subSpellName
     end
     if specName and specName ~= "" then

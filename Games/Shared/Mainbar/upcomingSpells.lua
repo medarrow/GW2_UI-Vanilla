@@ -109,13 +109,21 @@ local function GetTrainerServiceSpellID(index)
     local tooltip = GW.ScanTooltip
     tooltip:SetOwner(UIParent, "ANCHOR_NONE")
     tooltip:SetTrainerService(index)
-    local _, spellID = tooltip:GetSpell()
+    -- name, spellID on the classic clients; name, rank, spellID with ClassicAPI on 1.12
+    local _, spellID, thirdValue = tooltip:GetSpell()
     tooltip:Hide()
+    if type(spellID) ~= "number" then
+        spellID = type(thirdValue) == "number" and thirdValue or nil
+    end
     return spellID
 end
 
 local function GetTrainerCache(key)
     local cache = GW.GetStorage(key)
+    -- a 1.12 cache from before the spell id fix holds the rank text as spell id
+    if cache and GW.Vanilla and cache.rewards and cache.rewards[1] and type(cache.rewards[1].spellID) == "string" then
+        cache = nil
+    end
     if cache and cache.version == TRAINER_CACHE_VERSION then
         return cache.rewards, cache.playerLevels
     end
@@ -873,6 +881,10 @@ local function LoadUpcomingSpells(spellBook, onChange)
     -- wrath still names it after the old spell book tabs
     upcomingSpellsFrame:RegisterEvent(C_EventUtils.IsEventValid("LEARNED_SPELL_IN_SKILL_LINE") and "LEARNED_SPELL_IN_SKILL_LINE" or "LEARNED_SPELL_IN_TAB")
     upcomingSpellsFrame:RegisterEvent("TRAINER_UPDATE")
+    -- 1.12 opens the trainer with TRAINER_SHOW only, TRAINER_UPDATE follows filter changes
+    if GW.Vanilla then
+        upcomingSpellsFrame:RegisterEvent("TRAINER_SHOW")
+    end
     upcomingSpellsFrame:RegisterEvent("TRAINER_SERVICE_INFO_NAME_UPDATE")
     upcomingSpellsFrame:RegisterEvent("PLAYER_MONEY")
     upcomingSpellsFrame:RegisterEvent("PLAYER_XP_UPDATE")
@@ -917,7 +929,7 @@ local function LoadUpcomingSpells(spellBook, onChange)
             end
             -- names, ranks and requirements arrive one by one after the trainer opened, one scan per batch;
             -- the filter switches of our own scan fire these as well, right away or in the next frame
-            if event == "TRAINER_UPDATE" or event == "TRAINER_SERVICE_INFO_NAME_UPDATE" then
+            if event == "TRAINER_UPDATE" or event == "TRAINER_SERVICE_INFO_NAME_UPDATE" or event == "TRAINER_SHOW" then
                 if scanningTrainer or self.gwScanQueued or GetTime() < (self.gwScanQuietUntil or 0) then return end
                 self.gwScanQueued = true
                 C_Timer.After(0.2, function()

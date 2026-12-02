@@ -1,7 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
 ..\FrameXML\UI.xsd">
 
-    <Frame name="GwSettingsWindowTmpl" frameStrata="HIGH" enableMouse="true" parent="UIParent" hidden="true" virtual="true" Mixin="GwSettingsWindowMixin">
+    <Frame name="GwSettingsWindowTmpl" frameStrata="HIGH" enableMouse="true" parent="UIParent" hidden="true" virtual="true" mixin="GwSettingsWindowMixin">
         <HitRectInsets>
             <AbsInset left="-40" right="0" top="-40" bottom="0"/>
         </HitRectInsets>
@@ -11,25 +11,25 @@
         </Anchors>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="background" file="Interface/AddOns/GW2_UI/textures/uistuff/settingspanelbg.png">
+                <Texture parentKey="background" file="Interface\AddOns\GW2_UI\textures\uistuff\settingspanelbg.png">
                     <Size x="853" y="853"></Size>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="0"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/bag/bagheader.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\bag\bagheader.png">
                     <Size x="512" y="64"/>
                     <Anchors>
                         <Anchor point="BOTTOMLEFT" relativePoint="TOPLEFT" x="-40" y="0" />
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/bag/bagheader-right.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\bag\bagheader-right.png">
                     <Size x="512" y="64"/>
                     <Anchors>
                         <Anchor point="BOTTOMRIGHT" relativePoint="TOPRIGHT" x="0" y="0" />
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/bag/bagleftpanel.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\bag\bagleftpanel.png">
                     <Size x="40" y="512"/>
                     <Anchors>
                         <Anchor point="TOPRIGHT" relativePoint="TOPLEFT" x="0" y="0" />
@@ -38,19 +38,19 @@
                 </Texture>
             </Layer>
             <Layer level="BACKGROUND" textureSubLevel="1">
-                <Texture file="Interface/AddOns/GW2_UI/textures/gwlogo.png" alpha="0.06">
+                <Texture file="Interface\AddOns\GW2_UI\textures\gwlogo.png" alpha="0.06">
                     <Size x="260" y="260"/>
                     <Anchors>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="-16" y="12"/>
                     </Anchors>
                 </Texture>
-                <Texture file="Interface/AddOns/GW2_UI/textures/bag/bottom-right.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\bag\bottom-right.png">
                     <Size x="128" y="128"/>
                     <Anchors>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="0" y="0" />
                     </Anchors>
                 </Texture>
-                <Texture parentKey="brandSeparator" file="Interface/AddOns/GW2_UI/textures/hud/levelreward-sep.png" alpha="0.8">
+                <Texture parentKey="brandSeparator" file="Interface\AddOns\GW2_UI\textures\hud\levelreward-sep.png" alpha="0.8">
                     <Size x="216" y="2"/>
                     <Anchors>
                         <Anchor point="TOP" relativePoint="TOPLEFT" x="118" y="-58"/>
@@ -58,7 +58,7 @@
                 </Texture>
             </Layer>
             <Layer level="BACKGROUND" textureSubLevel="2">
-                <Texture file="Interface/AddOns/GW2_UI/textures/character/settings-window-icon.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\character\settings-window-icon.png">
                     <Size x="84" y="84"></Size>
                     <Anchors>
                         <Anchor point="CENTER" relativePoint="TOPLEFT" x="-26" y="26" />
@@ -158,7 +158,7 @@
         <Size x="64" y="40"></Size>
         <Layers>
             <Layer>
-                <Texture parentKey="icon" file="Interface/AddOns/GW2_UI/textures/uistuff/tabicon_settings.png">
+                <Texture parentKey="icon" file="Interface\AddOns\GW2_UI\textures\uistuff\tabicon_settings.png">
                     <Size x="64" y="40"/>
                     <Anchors>
                         <Anchor point="CENTER" x="0" y="0"/>

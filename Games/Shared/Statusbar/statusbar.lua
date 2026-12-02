@@ -61,8 +61,8 @@ function GwAnimatedStatusBarMixin:SetFillAmount(value, forced)
     local orientation = self:GetOrientation()
     local isVertical = (orientation == "VERTICAL")
     local isReverseFill = self:GetReverseFill()
-    local totalWidth = self.totalWidth or (isVertical and self:GetHeight() or self:GetWidth())
-    local height = self.totalHeight or (isVertical and self:GetWidth() or self:GetHeight())
+    local totalWidth = self.totalWidth or (isVertical and GW.GetUnscaledHeight(self) or GW.GetUnscaledWidth(self))
+    local height = self.totalHeight or (isVertical and GW.GetUnscaledWidth(self) or GW.GetUnscaledHeight(self))
 
     -- fallback if width or height is 0
     if totalWidth == 0 then totalWidth = 1 end
@@ -173,7 +173,7 @@ function GwAnimatedStatusBarMixin:FillBarSmooth(value)
     self.animatedValue = value
     self.animatedStartValue = self:GetFillAmount()
     self.animatedTime = 0
-    self.animatedDuration = getAnimationDurationDynamic(self, self.animatedStartValue, self.animatedValue, self:GetWidth())
+    self.animatedDuration = getAnimationDurationDynamic(self, self.animatedStartValue, self.animatedValue, GW.GetUnscaledWidth(self))
 
     if self.onAnimationStart then
         self.onAnimationStart(self, value)
@@ -196,7 +196,11 @@ end
 function GwAnimatedStatusBarMixin:AddToBarMask(texture)
     if texture then
         texture:AddMaskTexture(self.maskContainer.mask0)
-        texture:AddMaskTexture(self.maskOverflow.mask)
+        -- ClassicAPI has no CLAMPTOWHITE: outside its rectangle the transparent overflow mask stays transparent
+        -- and hid the whole fill. Its ramps end in a transparent column there, the ramp alone clips both sides.
+        if not GW.Vanilla then
+            texture:AddMaskTexture(self.maskOverflow.mask)
+        end
     end
 end
 
@@ -249,8 +253,8 @@ end
 
 function GwAnimatedStatusBarMixin:UpdateBarSize()
     local isVertical = (self:GetOrientation() == "VERTICAL") or false
-    local totalWidth = self.totalWidth or isVertical and self:GetHeight() or self:GetWidth()
-    local height = self.totalHeight or isVertical and self:GetWidth() or self:GetHeight()
+    local totalWidth = self.totalWidth or isVertical and GW.GetUnscaledHeight(self) or GW.GetUnscaledWidth(self)
+    local height = self.totalHeight or isVertical and GW.GetUnscaledWidth(self) or GW.GetUnscaledHeight(self)
     self.maskContainer:SetSize(totalWidth / numSpritesInAnimation, height)
 end
 
@@ -264,7 +268,7 @@ local function AddStatusbarAnimation(statusBar, smooth, animationType)
     statusBar.smoothAnimation = smooth
 
     uniqueID = uniqueID + 1
-    statusBar.maskContainer:SetSize(statusBar.internalBar:GetWidth() / numSpritesInAnimation, statusBar.internalBar:GetHeight())
+    statusBar.maskContainer:SetSize(GW.GetUnscaledWidth(statusBar.internalBar) / numSpritesInAnimation, GW.GetUnscaledHeight(statusBar.internalBar))
     statusBar.fill_threshold = 0
     statusBar.animationType = animationType or BarAnimateTypes.All
     statusBar.BarInterpolation = BarInterpolation.Ease

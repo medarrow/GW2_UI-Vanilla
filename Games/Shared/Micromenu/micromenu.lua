@@ -1,6 +1,15 @@
 ---@class GW2
 local GW = select(2, ...)
 local L = GW.L
+
+-- blizzards MicroButtonTooltipText names only the first key of an action; ours lists every bound key
+local function MicroButtonTooltipText(text, action)
+    local keys = {GetBindingKey(action)}
+    if #keys == 0 then
+        return text
+    end
+    return text .. " " .. NORMAL_FONT_COLOR_CODE .. "(" .. table.concat(keys, ", ") .. ")" .. FONT_COLOR_CODE_CLOSE
+end
 local updateIcon
 local microMenuNotificationAnimatedIcons = {}
 
@@ -998,7 +1007,7 @@ local function GetBarScreenHalf(mbf)
     local x, y = mover:GetCenter()
     if not x or not y then return false, false end
     local scale = mover:GetScale()
-    return x * scale > UIParent:GetWidth() / 2, y * scale < UIParent:GetHeight() / 2
+    return x * scale > GW.GetUnscaledWidth(UIParent) / 2, y * scale < GW.GetUnscaledHeight(UIParent) / 2
 end
 
 local function GetBarCornerPoint(vertical, mirrorAlong, mirrorAcross)

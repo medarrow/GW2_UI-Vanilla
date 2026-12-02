@@ -57,9 +57,11 @@ local function SkinDropDownList()
             check:SetTexture("Interface/AddOns/GW2_UI/textures/uistuff/checkboxchecked.png")
             check:SetTexCoord(unpack(GW.TexCoords))
             check:SetSize(13, 13)
-            uncheck:SetTexture("Interface/AddOns/GW2_UI/textures/uistuff/checkbox.png")
-            uncheck:SetTexCoord(unpack(GW.TexCoords))
-            uncheck:SetSize(13, 13)
+            if uncheck then -- not on Vanilla 1.12
+                uncheck:SetTexture("Interface/AddOns/GW2_UI/textures/uistuff/checkbox.png")
+                uncheck:SetTexCoord(unpack(GW.TexCoords))
+                uncheck:SetSize(13, 13)
+            end
             if not button.backdrop then
                 button:GwCreateBackdrop()
             end
@@ -102,6 +104,18 @@ end
 
 local function SkinMenuFrame(menu)
     menu:GwStripTextures()
+    if GW.Vanilla then
+        -- 1.12: the pool resets the menu before its OnHide runs, a separate backdrop frame would stay on
+        -- screen. The menu's own backdrop is cleared on release and set again here on every open.
+        menu:SetBackdrop(GW.BackdropTemplates.Default)
+        menu:SetBackdropColor(1, 1, 1, 1)
+        menu:SetBackdropBorderColor(1, 1, 1, 1)
+        if menu.ScrollBar and not menu.gwScrollSkinned then
+            menu.gwScrollSkinned = true
+            GW.SkinSlimScrollBar(menu.ScrollBar)
+        end
+        return
+    end
     local backdrop = menuBackdrops[menu]
     if not backdrop then
         backdrop = CreateFrame("Frame", nil, UIParent)

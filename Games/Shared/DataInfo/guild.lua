@@ -182,7 +182,17 @@ end
 
 local function Guild_OnClick(self, button)
     if button == "LeftButton" then
-        self:OnClick()
+        if self.OnClick then
+            self:OnClick()
+        elseif ToggleFriendsFrame then
+            -- clients without a guild micro button mixin (Vanilla 1.12): the guild tab; 1.12 ignores that tab
+            -- outside a guild, and this button is the only way into the social window there, so friends then
+            if IsInGuild() then
+                ToggleFriendsFrame(3)
+            else
+                ToggleFriendsFrame()
+            end
+        end
     elseif button == "RightButton" and IsInGuild() then
         MenuUtil.CreateContextMenu(self, BuildMenu)
     end

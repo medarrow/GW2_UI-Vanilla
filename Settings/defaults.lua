@@ -401,6 +401,7 @@ GW.globalDefault = {
                 chatTypeColors = false,
             },
             fade = true,
+            alwaysShowTabs = true,
             hideEditBox = true,
             buttonsPosition = "LEFT",
             savedLayout = {},
@@ -1640,6 +1641,7 @@ GW.globalDefault = {
             weaponMode = "STOW",
             titleStyle = "DEFAULT",
             clickAccept = true,
+            dialogKeys = true,
             pos = {
                 point = "CENTER",
                 relativePoint = "CENTER",

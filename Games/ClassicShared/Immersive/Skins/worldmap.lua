@@ -206,7 +206,7 @@ local function LoadWorldMapSkin()
         end
         mapLeft, mapTop = WorldMapFrame:GetLeft(), WorldMapFrame:GetTop()
         mapNormalScale = WorldMapFrame:GetScale()
-        mapX, mapY = mapLeft, mapTop - (UIParent:GetHeight() / mapNormalScale)
+        mapX, mapY = mapLeft, mapTop - (GW.GetUnscaledHeight(UIParent) / mapNormalScale)
         mapEffectiveScale = WorldMapFrame:GetEffectiveScale()
         moveDistance = GW.GetScaledCursorDistance(mapLeft, mapTop, mapEffectiveScale)
         frame:SetScript("OnUpdate", function()

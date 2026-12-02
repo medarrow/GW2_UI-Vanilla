@@ -86,7 +86,7 @@ function GwCastingBarMixin:SetCastTicks(numTicks)
         return
     end
 
-    local offset = self:GetWidth() / numTicks
+    local offset = GW.GetUnscaledWidth(self) / numTicks
 
     for i = 1, numTicks - 1 do
         local tick = self.TickLines[i]
@@ -402,6 +402,11 @@ function GwCastingBarMixin:Init(unit, showTradeSkills)
     self:RegisterEvent("PLAYER_ENTERING_WORLD")
     self:RegisterUnitEvent("UNIT_SPELLCAST_START", unit)
     self:RegisterUnitEvent("UNIT_SPELLCAST_STOP", unit)
+    -- 1.12 (ClassicAPI): crafting sends no UNIT_SPELLCAST_START; the stock SPELLCAST_START comes for every
+    -- cast of the player
+    if GW.Vanilla and unit == "player" then
+        self:RegisterEvent("SPELLCAST_START")
+    end
     if GW.Retail then
         self:RegisterUnitEvent("UNIT_SPELLCAST_EMPOWER_START", unit)
         self:RegisterUnitEvent("UNIT_SPELLCAST_EMPOWER_UPDATE", unit)
@@ -447,7 +452,7 @@ end
 function GwCastingBarMixin:AddStages(stages, unit)
     if not stages then return end
     local sumDuration = 0
-    local elementSize = self:GetWidth()
+    local elementSize = GW.GetUnscaledWidth(self)
     local lastOffset = 0
 
     if self.StagePoints then wipe(self.StagePoints) end
@@ -498,7 +503,7 @@ function GwCastingBarMixin:AddFinishAnimation(isStopped, isChanneling)
     self.finishAnimationUntil = GetTime() + flashDuration
     self:SetEmpowerStage(nil)
     self:SetHighlightKind(isStopped and "interrupted" or "cast")
-    self.highlight:SetWidth(self:GetWidth())
+    self.highlight:SetWidth(GW.GetUnscaledWidth(self))
     self.highlight:SetTexCoord(0, 1, 0, 1)
 
     if isStopped then
@@ -581,7 +586,12 @@ function GwCastingBarMixin:OnEvent(event, unitID, ...)
     local castKind = "cast"
 
     self.highlight:SetTexCoord(0, 1, 0, 1)
-    self.highlight:SetWidth(self:GetWidth())
+    self.highlight:SetWidth(GW.GetUnscaledWidth(self))
+
+    if event == "SPELLCAST_START" then
+        -- 1.12's own cast start (its arguments are the spell name and the cast time)
+        event, unitID = "UNIT_SPELLCAST_START", self.unit
+    end
 
     if event == "PLAYER_ENTERING_WORLD" then
         local nameChannel = UnitChannelInfo(self.unit)
@@ -626,6 +636,18 @@ function GwCastingBarMixin:OnEvent(event, unitID, ...)
 
         self:Reset()
 
+        -- 1.12: the cast info can come a moment after the start event, look once more then
+        if not spell and GW.Vanilla and not self.gwCastRetry then
+            self.gwCastRetry = true
+            C_Timer.After(0.05, function()
+                self.gwCastRetry = nil
+                if UnitCastingInfo(self.unit) or UnitChannelInfo(self.unit) then
+                    self:OnEvent(event, unitID)
+                end
+            end)
+            return
+        end
+
         if not spell or (not self.showTradeSkills and isTradeSkill) then
             self:Reset()
             return
@@ -665,8 +687,9 @@ function GwCastingBarMixin:OnEvent(event, unitID, ...)
         self.latency:ClearAllPoints()
         self.latency:SetPoint(self.isChanneling and "LEFT" or "RIGHT", self, self.isChanneling and "LEFT" or "RIGHT")
         local lagWorld = select(4, GetNetStats()) / 1000
-        local sqw = settings.showSpellQueueWindow and (tonumber(GetCVar("SpellQueueWindow")) or 0) / 1000 or 0
-        local barWidth = self:GetWidth()
+        -- 1.12 has no SpellQueueWindow cvar: GetCVar returns nothing at all there
+        local sqw = settings.showSpellQueueWindow and (tonumber(GetCVar("SpellQueueWindow") or 0) or 0) / 1000 or 0
+        local barWidth = GW.GetUnscaledWidth(self)
         self.latency:SetWidth(math.max(0.0001, math.min(1, ((sqw + lagWorld) / (self.endTime - self.startTime)))) * barWidth)
 
         local timeBinding = self.gwTimeBinding
@@ -725,6 +748,13 @@ function GwCastingBarMixin:OnEvent(event, unitID, ...)
             self:SetScript("OnUpdate", self.OnUpdate)
         end
     elseif IsIn(event, "UNIT_SPELLCAST_STOP", "UNIT_SPELLCAST_CHANNEL_STOP", "UNIT_SPELLCAST_EMPOWER_STOP") then
+        -- 1.12 (ClassicAPI): a stop also comes right after a craft started; the cast still runs then
+        if GW.Vanilla and event == "UNIT_SPELLCAST_STOP" then
+            local _, _, _, _, castEnd = UnitCastingInfo(self.unit)
+            if castEnd and castEnd / 1000 > GetTime() + 0.1 then
+                return
+            end
+        end
         if (event == "UNIT_SPELLCAST_STOP" and self.castID == select(1, ...)) or
            ((event == "UNIT_SPELLCAST_CHANNEL_STOP" or event == "UNIT_SPELLCAST_EMPOWER_STOP") and (self.isChanneling or self.isEmpowered)) then
             local interruptedBy = event ~= "UNIT_SPELLCAST_STOP" and select(event == "UNIT_SPELLCAST_EMPOWER_STOP" and 4 or 3, ...)

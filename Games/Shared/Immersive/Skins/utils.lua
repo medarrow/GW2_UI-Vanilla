@@ -46,7 +46,7 @@ function GW.AddScaleHandle(frame, settings)
             return
         end
         local left, top, normalScale = frame:GetLeft(), frame:GetTop(), frame:GetScale()
-        local x, y = left, top - (UIParent:GetHeight() / normalScale)
+        local x, y = left, top - (GW.GetUnscaledHeight(UIParent) / normalScale)
         local effectiveScale = frame:GetEffectiveScale()
         local moveDistance = GW.GetScaledCursorDistance(left, top, effectiveScale)
         self:SetScript("OnUpdate", function()
@@ -59,7 +59,7 @@ function GW.AddScaleHandle(frame, settings)
     sizer:SetScript("OnMouseUp", function(self)
         self:SetScript("OnUpdate", nil)
         settings.scale = frame:GetScale()
-        SetPosition(frame:GetLeft(), frame:GetTop() - UIParent:GetHeight() / frame:GetScale())
+        SetPosition(frame:GetLeft(), frame:GetTop() - GW.GetUnscaledHeight(UIParent) / frame:GetScale())
     end)
     frame.sizer = sizer
 end

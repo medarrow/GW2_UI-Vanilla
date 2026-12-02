@@ -374,7 +374,7 @@ local function CreateGrid()
         grid.vPool, grid.hPool, grid.activeV, grid.activeH = {}, {}, {}, {}
     end
 
-    local width, height = UIParent:GetSize()
+    local width, height = GW.GetUnscaledSize(UIParent)
     local size = math.max(GW.mult * 0.5, 0.5)  -- Min 0.5 pixel
     local gSize = GW.settings.hud.gridSpacing
     local step = math.max(2, math.min(width, height) / gSize)
@@ -648,7 +648,7 @@ end
 -- frame scales cannot skew the result
 local function SnapToGrid(self, xOfs, yOfs)
     local toMoverSpace = UIParent:GetEffectiveScale() / self:GetEffectiveScale()
-    local width, height = UIParent:GetSize()
+    local width, height = GW.GetUnscaledSize(UIParent)
     local step = math.max(2, math.min(width, height) / GW.settings.hud.gridSpacing) * toMoverSpace
     local screenX, screenY = UIParent:GetCenter()
     screenX, screenY = screenX * toMoverSpace, screenY * toMoverSpace

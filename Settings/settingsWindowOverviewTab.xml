@@ -24,7 +24,7 @@
                 </Texture>
             </Layer>
             <Layer level="BACKGROUND" textureSubLevel="2">
-                <Texture parentKey="pageblock" file="Interface/AddOns/GW2_UI/textures/uistuff/settingspanelblank.png">
+                <Texture parentKey="pageblock" file="Interface\AddOns\GW2_UI\textures\uistuff\settingspanelblank.png">
                     <Size x="612" y="320"/>
                     <Anchors>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="-10" y="10"></Anchor>

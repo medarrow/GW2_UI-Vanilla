@@ -75,7 +75,8 @@ local function GetCharacterLine()
     if GetAverageItemLevel then
         local _, itemLevel = GetAverageItemLevel()
         if itemLevel > 0 then
-            line = line .. " - " .. format(ITEM_LEVEL, itemLevel)
+            -- 1.12's ITEM_LEVEL reads "Level %d"
+            line = line .. " - " .. format(GW.Vanilla and L["Item Level %d"] or ITEM_LEVEL, itemLevel)
         end
     end
     return line
@@ -114,7 +115,7 @@ local function LogoutBar_OnUpdate(bar, elapsed)
     local remaining = max(0, AFK_LOGOUT_TIME - afkTime)
 
     bar:SetValue(min(afkTime, AFK_LOGOUT_TIME))
-    bar.spark:SetPoint("CENTER", bar, "LEFT", min(afkTime / AFK_LOGOUT_TIME, 1) * bar:GetWidth(), 0)
+    bar.spark:SetPoint("CENTER", bar, "LEFT", min(afkTime / AFK_LOGOUT_TIME, 1) * GW.GetUnscaledWidth(bar), 0)
 
     local base, hot = GW.Colors.TextColors.LightHeader, GW.Colors.IndicatorColors.Red
     local heat = 1 - min(1, remaining / 600)
@@ -285,6 +286,15 @@ local function OnKeyDown(self, key)
         Screenshot()
     elseif self.isAFK then
         HideAFKScreen(self)
+        -- 1.12 has no SetPropagateKeyboardInput: the screen kept the key. Its binding runs here, except
+        -- movement, which would start without the key release that stops it
+        if GW.Vanilla and RunBinding and key then
+            local action = GetBindingAction(key)
+            if action and action ~= "" and not string.find(action, "^MOVE") and not string.find(action, "^TURN")
+                and not string.find(action, "^STRAFE") and not string.find(action, "^PITCH") and action ~= "JUMP" then
+                pcall(RunBinding, action)
+            end
+        end
         -- still AFK a minute later brings the screen back
         if not self.recheckPending then
             self.recheckPending = true
@@ -491,6 +501,21 @@ local function LoadAFKAnimation()
     AFKMode.bottom.model:SetPoint("CENTER", AFKMode.bottom.modelHolder, "CENTER")
     AFKMode.bottom.model:SetCamDistanceScale(4.5)
     AFKMode.bottom.model:SetUnit("player")
+
+    if GW.Vanilla then
+        -- 1.12: the screen-sized model draws no character and covers the panel's textures, the panel's
+        -- background from the backdrop mixin stays empty and the faction logos of Interface/Timer do not exist
+        AFKMode.bottom.modelHolder:Hide()
+        local background = AFKMode.bottom:CreateTexture(nil, "BACKGROUND", nil, -8)
+        background:SetTexture("Interface/AddOns/GW2_UI/textures/uistuff/welcome-bg.png")
+        background:SetPoint("TOPLEFT", AFKMode.bottom, "TOPLEFT", 2, -2)
+        background:SetPoint("BOTTOMRIGHT", AFKMode.bottom, "BOTTOMRIGHT", -2, 2)
+        if GW.myfaction == "Alliance" or GW.myfaction == "Horde" then
+            AFKMode.bottom.faction:SetTexture("Interface/TargetingFrame/UI-PVP-" .. GW.myfaction)
+            AFKMode.bottom.faction:SetTexCoord(0, 0.6, 0, 0.6)
+            AFKMode.bottom.faction:SetSize(90, 90)
+        end
+    end
 
     ToggelAfkMode()
 end

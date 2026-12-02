@@ -447,9 +447,9 @@ local function UpdateData(self)
         self.AzeritBarCandy:SetValue(valPrecAzerite)
         GW.AddToAnimation("AzeritBarAnimation", self.AzeritBar.AzeritBarAnimation, valPrecAzerite, GetTime(), animationSpeed,
             function(p)
-                self.AzeritBar.Spark:SetWidth(math.max(8, math.min(9, self.AzeritBar:GetWidth() * p)))
+                self.AzeritBar.Spark:SetWidth(math.max(8, math.min(9, GW.GetUnscaledWidth(self.AzeritBar) * p)))
                 self.AzeritBar:SetValue(p)
-                self.AzeritBar.Spark:SetPoint("LEFT", self.AzeritBar:GetWidth() * p - 8, 0)
+                self.AzeritBar.Spark:SetPoint("LEFT", GW.GetUnscaledWidth(self.AzeritBar) * p - 8, 0)
             end)
         self.AzeritBar.AzeritBarAnimation = valPrecAzerite
 
@@ -488,21 +488,21 @@ local function UpdateData(self)
         animationSpeed = math.min(15, math.max(5, 10 * animationSpeed))
 
         GW.AddToAnimation("experiencebarAnimation", experiencebarAnimation, valPrec, GetTime(), animationSpeed, function(step)
-            self.ExpBar.Spark:SetWidth(math.max(8, math.min(9, self.ExpBar:GetWidth() * step)))
+            self.ExpBar.Spark:SetWidth(math.max(8, math.min(9, GW.GetUnscaledWidth(self.ExpBar) * step)))
             if not GainBigExp then
                 self.ExpBar:SetValue(step)
-                self.ExpBar.Spark:SetPoint("LEFT", self.ExpBar:GetWidth() * step - 8, 0)
-                local flarePoint = ((UIParent:GetWidth() - 180) * step) + 90
+                self.ExpBar.Spark:SetPoint("LEFT", GW.GetUnscaledWidth(self.ExpBar) * step - 8, 0)
+                local flarePoint = ((GW.GetUnscaledWidth(UIParent) - 180) * step) + 90
                 self.barOverlay.flare:SetPoint("CENTER", self, "LEFT", flarePoint, 0)
             end
             self.ExpBar.Rested:SetValue(rested)
-            self.ExpBar.Rested:SetPoint("LEFT", self.ExpBar, "LEFT", self.ExpBar:GetWidth() * step, 0)
+            self.ExpBar.Rested:SetPoint("LEFT", self.ExpBar, "LEFT", GW.GetUnscaledWidth(self.ExpBar) * step, 0)
 
             if GainBigExp and self.barOverlay.flare.soundCooldown < GetTime() then
                 expSoundCooldown = math.max(0.1, lerp(0.1, 2, math.sin((GetTime() - startTime) / animationSpeed) * math.pi * 0.5))
                 self.ExpBar:SetValue(step)
-                self.ExpBar.Spark:SetPoint("LEFT", self.ExpBar:GetWidth() * step - 8, 0)
-                local flarePoint = ((UIParent:GetWidth() - 180) * step) + 90
+                self.ExpBar.Spark:SetPoint("LEFT", GW.GetUnscaledWidth(self.ExpBar) * step - 8, 0)
+                local flarePoint = ((GW.GetUnscaledWidth(UIParent) - 180) * step) + 90
                 self.barOverlay.flare:SetPoint("CENTER", self, "LEFT", flarePoint, 0)
                 self.barOverlay.flare.soundCooldown = GetTime() + expSoundCooldown
                 PlaySoundFile("Interface/AddOns/GW2_UI/Sounds/exp_gain_ping.ogg", "SFX")
@@ -523,9 +523,9 @@ local function UpdateData(self)
             GetTime(),
             animationSpeed,
             function(p)
-                self.PetBar.Spark:SetWidth(math.max(8, math.min(9, self.PetBar:GetWidth() * p)))
+                self.PetBar.Spark:SetWidth(math.max(8, math.min(9, GW.GetUnscaledWidth(self.PetBar) * p)))
                 self.PetBar:SetValue(p)
-                self.PetBar.Spark:SetPoint("LEFT", self.PetBar:GetWidth() * p - 8, 0)
+                self.PetBar.Spark:SetPoint("LEFT", GW.GetUnscaledWidth(self.PetBar) * p - 8, 0)
             end
         )
         self.PetBar.petBarAnimation = valPrecPet
@@ -535,9 +535,9 @@ local function UpdateData(self)
         animationSpeed = 15
         self.RepuBarCandy:SetValue(valPrecRepu)
         GW.AddToAnimation("repuBarAnimation", self.RepuBar.repuBarAnimation, valPrecRepu, GetTime(), animationSpeed, function(p)
-            self.RepuBar.Spark:SetWidth(math.max(8, math.min(9, self.RepuBar:GetWidth() * p)))
+            self.RepuBar.Spark:SetWidth(math.max(8, math.min(9, GW.GetUnscaledWidth(self.RepuBar) * p)))
             self.RepuBar:SetValue(p)
-            self.RepuBar.Spark:SetPoint("LEFT", self.RepuBar:GetWidth() * p - 8, 0)
+            self.RepuBar.Spark:SetPoint("LEFT", GW.GetUnscaledWidth(self.RepuBar) * p - 8, 0)
         end)
         self.RepuBar.repuBarAnimation = valPrecRepu
     end

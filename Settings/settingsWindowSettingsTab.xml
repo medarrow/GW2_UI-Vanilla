@@ -1,7 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
 ..\FrameXML\UI.xsd">
 
-    <Frame name="GwSettingsSettingsTabTemplate" virtual="true"  Mixin="GwSettingsWindowSettingsTabMixin">
+    <Frame name="GwSettingsSettingsTabTemplate" virtual="true"  mixin="GwSettingsWindowSettingsTabMixin">
         <Anchors>
             <Anchor point="TOPLEFT" relativeKey="$parent.tabContent.panel" relativePoint="TOPLEFT" x="0" y="0"></Anchor>
             <Anchor point="BOTTOMRIGHT" relativeKey="$parent.tabContent.panel" relativePoint="BOTTOMRIGHT" x="0" y="0"></Anchor>
@@ -66,7 +66,7 @@
         </Frames>
     </Frame>
 
-    <Frame name="GwSettingsPanelTmpl" virtual="true" Mixin="GwSettingsPanelMixin" hidden="true">
+    <Frame name="GwSettingsPanelTmpl" virtual="true" mixin="GwSettingsPanelMixin" hidden="true">
         <Anchors>
             <Anchor point="TOPLEFT" relativeKey="$parent" relativePoint="TOPLEFT" x="0" y="0"/>
             <Anchor point="BOTTOMRIGHT" relativeKey="$parent" relativePoint="BOTTOMRIGHT" x="0" y="0"/>

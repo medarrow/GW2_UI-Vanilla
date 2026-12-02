@@ -33,20 +33,56 @@ end
 -- ============================
 -- Step appliers
 -- ============================
+-- 1.12 has no FCF_ResetChatWindows and no voice window: windows 3 and up are closed here (FCF_Close skips
+-- docked windows that are not selected), and the loot window opens as window 4, the one configured below.
+-- FCF_OpenNewWindow would take the first free window and add one more on every run.
+local function ResetChatWindowsVanilla()
+    for id = 3, NUM_CHAT_WINDOWS do
+        local frame = _G["ChatFrame" .. id]
+        if frame then
+            FCF_UnDockFrame(frame)
+            frame:Hide()
+            _G["ChatFrame" .. id .. "Tab"]:Hide()
+            SetChatWindowShown(id, nil)
+            SetChatWindowDocked(id, nil)
+            FCF_SetWindowName(frame, "")
+            ChatFrame_RemoveAllMessageGroups(frame)
+        end
+    end
+    FCF_SelectDockFrame(ChatFrame1)
+
+    local loot = ChatFrame4
+    FCF_SetWindowName(loot, LOOT)
+    loot:Show()
+    ChatFrame4Tab:Show()
+    SetChatWindowShown(4, 1)
+    FCF_DockFrame(loot)
+    FCF_SelectDockFrame(ChatFrame1)
+end
+
 local function ApplyChatSetup()
-    FCF_ResetChatWindows()
+    if GW.Vanilla then
+        ResetChatWindowsVanilla()
+    else
+        FCF_ResetChatWindows()
 
-    local voiceChat = _G[CHAT_FRAMES[3]]
-    FCF_ResetChatWindow(voiceChat, VOICE)
-    FCF_DockFrame(voiceChat, 3)
+        local voiceChat = _G[CHAT_FRAMES[3]]
+        FCF_ResetChatWindow(voiceChat, VOICE)
+        FCF_DockFrame(voiceChat, 3)
 
-    FCF_OpenNewWindow(LOOT)
+        FCF_OpenNewWindow(LOOT)
+    end
 
     for id, name in next, CHAT_FRAMES do
         local frame = _G[name]
 
         -- move general bottom left
-        if id == 1 then
+        if id == 1 and GW.Vanilla then
+            -- 1.12 has no edit mode, the chat frame is placed directly
+            frame:ClearAllPoints()
+            frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 40, 60)
+            frame:SetUserPlaced(true)
+        elseif id == 1 then
             -- this needs to be done via the edit mode lib
             LEMO:LoadLayouts()
             local doesGw2LayoutExists = LEMO:DoesLayoutExist("GW2_Layout")
@@ -61,7 +97,7 @@ local function ApplyChatSetup()
             frame:SetUserPlaced(true)
         elseif id == 2 then
             FCF_SetWindowName(frame, GUILD_EVENT_LOG)
-        elseif id == 3 then
+        elseif id == 3 and not GW.Vanilla then
             VoiceTranscriptionFrame_UpdateVisibility(frame)
             VoiceTranscriptionFrame_UpdateVoiceTab(frame)
             VoiceTranscriptionFrame_UpdateEditBox(frame)
@@ -69,7 +105,11 @@ local function ApplyChatSetup()
             FCF_SetWindowName(frame, LOOT .. " / " .. TRADE)
         end
 
-        FCF_SetChatWindowFontSize(nil, frame, 12)
+        if GW.Vanilla then
+            FCF_SetChatWindowFontSize(frame, 12) -- 1.12 has no leading self argument
+        else
+            FCF_SetChatWindowFontSize(nil, frame, 12)
+        end
         FCF_SavePositionAndDimensions(frame)
         FCF_StopDragging(frame)
     end
@@ -94,11 +134,14 @@ local function ApplyChatSetup()
 
     -- set the chat groups names in class color to enabled for all chat groups which players names appear
     chatGroup = {"SAY", "EMOTE", "YELL", "WHISPER", "PARTY", "PARTY_LEADER", "RAID", "RAID_LEADER", "RAID_WARNING", "INSTANCE_CHAT", "INSTANCE_CHAT_LEADER", "GUILD", "OFFICER", "ACHIEVEMENT", "GUILD_ACHIEVEMENT", "COMMUNITIES_CHANNEL"}
-    for i = 1, Constants.ChatFrameConstants.MaxChatChannels do
-        tinsert(chatGroup, "CHANNEL" .. i)
-    end
-    for _, v in ipairs(chatGroup) do
-        ToggleChatColorNamesByClassGroup(true, v)
+    -- not on 1.12: no class colored names in chat
+    if ToggleChatColorNamesByClassGroup then
+        for i = 1, Constants.ChatFrameConstants.MaxChatChannels do
+            tinsert(chatGroup, "CHANNEL" .. i)
+        end
+        for _, v in ipairs(chatGroup) do
+            ToggleChatColorNamesByClassGroup(true, v)
+        end
     end
 
     AddCompleteAlert(L["Setup Chat"])
@@ -903,7 +946,7 @@ local function ApplyPlaystyle(style)
             SetPosition(GW.settings.castingbar, "BOTTOM", 0, hudTop + 10)
             point, x, y = "BOTTOM", 0, hudTop + 20 + (castBar and castBar:GetHeight() * castBarScale or 20)
         else
-            local centerX = UIParent:GetWidth() / 2
+            local centerX = GW.GetUnscaledWidth(UIParent) / 2
             local globeLeft = ScreenRect(GW2_PlayerFrame) or (centerX - 60)
             local castBarLeft = castBar and centerX - castBar:GetWidth() * castBarScale / 2 or globeLeft
             point, x, y = "BOTTOMRIGHT", math.min(globeLeft, castBarLeft) - centerX - 10, hudTop + 10
@@ -1050,8 +1093,8 @@ local function ApplyLayout(layout)
         auras[key].pos = CopyTable(GW.GetSettingDefault(prefix .. "pos"))
     end
     if wow then
-        local trackerLeft = ScreenRect(GwQuestTracker) or (UIParent:GetWidth() - 300)
-        local x = GW.RoundInt(trackerLeft - UIParent:GetWidth() - 10)
+        local trackerLeft = ScreenRect(GwQuestTracker) or (GW.GetUnscaledWidth(UIParent) - 300)
+        local x = GW.RoundInt(trackerLeft - GW.GetUnscaledWidth(UIParent) - 10)
         auras.buffs.pos = {point = "TOPRIGHT", relativePoint = "TOPRIGHT", xOfs = x, yOfs = -10, hasMoved = true}
         local buffs = auras.buffs
         local buffsHeight = buffs.MaxWraps * ((buffs.KeepSizeRatio and buffs.IconSize or buffs.IconHeight) + buffs.VerticalSpacing) * buffs.scale
@@ -1743,7 +1786,7 @@ local function UpdateSpotlight(self, elapsed)
     end
 
     local left, bottom, width, height, windowLeft, windowBottom = unpack(spot.current)
-    local screenWidth, screenHeight = self:GetSize()
+    local screenWidth, screenHeight = GW.GetUnscaledSize(self)
     self.dimTop:SetHeight(math.max(screenHeight - bottom - height, 0.01))
     self.dimBottom:SetHeight(math.max(bottom, 0.01))
     self.dimLeft:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 0, bottom)
@@ -1763,7 +1806,7 @@ end
 -- out of the way of frames a step shows. instant only skips the dimming animation, the window always glides
 function SetSpotlight(target, instant, windowAt)
     local spot = wpanel.spot
-    local width, height = wpanel:GetSize()
+    local width, height = GW.GetUnscaledSize(wpanel)
     local windowLeft, windowBottom = (width - WINDOW_WIDTH) / 2, (height - WINDOW_HEIGHT) / 2
     if windowAt == "TOPRIGHT" then
         windowLeft, windowBottom = math.max(width - WINDOW_WIDTH - 20, 20), math.max(height - WINDOW_HEIGHT - 20, 20)
@@ -1869,7 +1912,7 @@ local function DimAround(rects)
     end
 
     if rects then
-        local width, height = wpanel:GetSize()
+        local width, height = GW.GetUnscaledSize(wpanel)
         local snapped, edges = {}, {0, SnapToPixel(height)}
         for _, rect in pairs(rects) do
             local bottom = SnapToPixel(math.min(math.max(rect.bottom, 0), height))
@@ -2014,7 +2057,7 @@ local function CreateSpotlight()
 
     wpanel.ring = CreateRing()
 
-    local width, height = wpanel:GetSize()
+    local width, height = GW.GetUnscaledSize(wpanel)
     wpanel.spot.current = {width / 2, height / 2, 0, 0, (width - WINDOW_WIDTH) / 2, (height - WINDOW_HEIGHT) / 2}
     wpanel.window:SetPoint("BOTTOMLEFT", wpanel, "BOTTOMLEFT", SnapToPixel(wpanel.spot.current[5]), SnapToPixel(wpanel.spot.current[6]))
     -- the scale preview of the display step resizes the screen

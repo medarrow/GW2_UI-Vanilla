@@ -174,6 +174,11 @@ local function LoadHealthGlobe()
         bar:SetOrientation("VERTICAL")
     end
 
+    -- 1.12 ignores the <Color> tint of a texture with a file: the globe's black background drew white
+    if GW.Vanilla then
+        hg.border.normal:SetVertexColor(0, 0, 0, 1)
+    end
+
     hg.absorbOverlay:SetStatusBarColor(1, 1, 1, 0.66)
     hg.healPrediction:SetStatusBarColor(0.58431, 0.9372, 0.2980, 0.60)
 

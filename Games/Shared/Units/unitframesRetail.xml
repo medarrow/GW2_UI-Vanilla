@@ -4,13 +4,13 @@
         <Size x="300" y="64"></Size>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="background" file="Interface/AddOns/GW2_UI/textures/units/targetshadow.png">
+                <Texture parentKey="background" file="Interface\AddOns\GW2_UI\textures\units\targetshadow.png">
                     <Size x="512" y="128"></Size>
                     <Anchors>
                         <Anchor point="LEFT" relativePoint="LEFT" x="-108.5" y="4"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture parentKey="backgroundOverlay" file="Interface/AddOns/GW2_UI/textures/units/targetshadowoverlay.png">
+                <Texture parentKey="backgroundOverlay" file="Interface\AddOns\GW2_UI\textures\units\targetshadowoverlay.png">
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="60" y="50"/>
                         <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="0" y="-50"/>
@@ -21,7 +21,7 @@
                 <Texture parentKey="portrait" alphaMode="BLEND" file="Interface\AddOns\GW2_UI\textures\asd.png">
                     <Size x="58" y="58"></Size>
                 </Texture>
-                <Texture parentKey="threattabbg" file="Interface/AddOns/GW2_UI/textures/units/unittab.png" alpha="0.0">
+                <Texture parentKey="threattabbg" file="Interface\AddOns\GW2_UI\textures\units\unittab.png" alpha="0.0">
                     <Size x="40" y="33"/>
                     <TexCoords top="1.0" bottom="0.0" left="0.0" right="1.0" />
                     <Anchors>
@@ -30,7 +30,7 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="2">
-                <Texture parentKey="healthbarBackground" file="Interface/AddOns/GW2_UI/textures/uistuff/statusbar.png">
+                <Texture parentKey="healthbarBackground" file="Interface\AddOns\GW2_UI\textures\uistuff\statusbar.png">
                     <Size x="213" y="13"/>
                     <Anchors>
                         <Anchor point="LEFT" relativeKey="$parent.portrait" relativePoint="RIGHT" x="4" y="0"></Anchor>
@@ -38,7 +38,7 @@
                     <Color r="1" g="1" b="1" a="0"></Color>
                 </Texture>
 
-                <Texture parentKey="castingbarBackground" file="Interface/AddOns/GW2_UI/textures/units/castingbarsdf.png">
+                <Texture parentKey="castingbarBackground" file="Interface\AddOns\GW2_UI\textures\units\castingbarsdf.png">
                     <Size x="215" y="15"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeKey="$parent.powerbarContainer" relativePoint="BOTTOMLEFT" x="-2" y="-1"></Anchor>
@@ -48,7 +48,7 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="5">
-                <Texture file="Interface/AddOns/GW2_UI/textures/units/targetportraitinner.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\units\targetportraitinner.png">
                     <Size x="65" y="65"></Size>
                     <Anchors>
                         <Anchor point="CENTER" relativeKey="$parent.portrait" relativePoint="CENTER"></Anchor>
@@ -56,13 +56,13 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="6">
-                <Texture parentKey="raidmarker" file="Interface/TargetingFrame/UI-RaidTargetingIcons">
+                <Texture parentKey="raidmarker" file="Interface\TargetingFrame\UI-RaidTargetingIcons">
                     <Size x="28" y="28"></Size>
                     <Anchors>
                         <Anchor point="TOPRIGHT" relativeKey="$parent.portrait" relativePoint="TOPRIGHT" x="2" y="15"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture parentKey="prestigebg" file="Interface/AddOns/GW2_UI/textures/units/prestigebackground.png">
+                <Texture parentKey="prestigebg" file="Interface\AddOns\GW2_UI\textures\units\prestigebackground.png">
                     <Size x="28" y="28"/>
                     <Anchors>
                         <Anchor point="CENTER" relativeKey="$parent.prestigeString" relativePoint="CENTER" x="0" y="0"></Anchor>
@@ -117,7 +117,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="castingbarNormal" inherits="GwStatusBarBar" mixin="GwCastingBarMixin">
-                <BarTexture parentkey="internalBar" file="Interface/AddOns/GW2_UI/textures/units/castingbars/yellow-norm.png"/>
+                <BarTexture parentkey="internalBar" file="Interface\AddOns\GW2_UI\textures\units\castingbars\yellow-norm.png"/>
                 <Size x="213" y="13"/>
                 <Anchors>
                     <Anchor point="LEFT" relativeKey="$parent.castingbarBackground" relativePoint="LEFT" x="4" y="0"></Anchor>
@@ -152,7 +152,7 @@
         <Size x="148" y="64"></Size>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="backgroundOverlay" file="Interface/AddOns/GW2_UI/textures/units/targettargetshadowoverlay.png">
+                <Texture parentKey="backgroundOverlay" file="Interface\AddOns\GW2_UI\textures\units\targettargetshadowoverlay.png">
                     <TexCoords left="0" right="1" top="1" bottom="0"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="-15" y="50"/>
@@ -167,14 +167,14 @@
                         <Anchor point="BOTTOMLEFT" relativePoint="LEFT" x="5" y="28"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture parentKey="healthbarBackground" file="Interface/AddOns/GW2_UI/textures/uistuff/statusbar.png">
+                <Texture parentKey="healthbarBackground" file="Interface\AddOns\GW2_UI\textures\uistuff\statusbar.png">
                     <Size x="148" y="13"/>
                     <Anchors>
                         <Anchor point="LEFT" relativePoint="LEFT" x="0" y="-2"></Anchor>
                     </Anchors>
                     <Color r="1" g="1" b="1" a="0"></Color>
                 </Texture>
-                <Texture parentKey="castingbarBackground" file="Interface/AddOns/GW2_UI/textures/units/castingbarsdf.png">
+                <Texture parentKey="castingbarBackground" file="Interface\AddOns\GW2_UI\textures\units\castingbarsdf.png">
                     <Size x="148" y="15"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeKey="$parent.powerbarContainer" relativePoint="BOTTOMLEFT" x="-2" y="-1"></Anchor>
@@ -206,7 +206,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="castingbarNormal" inherits="GwStatusBarBar" mixin="GwCastingBarMixin">
-                <BarTexture parentkey="internalBar" file="Interface/AddOns/GW2_UI/textures/units/castingbars/yellow-norm.png"/>
+                <BarTexture parentkey="internalBar" file="Interface\AddOns\GW2_UI\textures\units\castingbars\yellow-norm.png"/>
                 <Size x="148" y="13"/>
                 <Anchors>
                     <Anchor point="LEFT" relativeKey="$parent.castingbarBackground" relativePoint="LEFT" x="1" y="0"></Anchor>
@@ -241,14 +241,14 @@
         <Size x="300" y="64"></Size>
         <Layers>
             <Layer level="BACKGROUND">
-                <Texture parentKey="background" file="Interface/AddOns/GW2_UI/textures/units/targetshadow.png">
+                <Texture parentKey="background" file="Interface\AddOns\GW2_UI\textures\units\targetshadow.png">
                     <Size x="512" y="128"></Size>
                     <TexCoords left="1" right="0" top="0" bottom="1"/>
                     <Anchors>
                         <Anchor point="RIGHT" relativePoint="RIGHT" x="108.5" y="4"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture parentKey="backgroundOverlay" file="Interface/AddOns/GW2_UI/textures/units/targetshadowoverlay.png">
+                <Texture parentKey="backgroundOverlay" file="Interface\AddOns\GW2_UI\textures\units\targetshadowoverlay.png">
                     <TexCoords left="1" right="0" top="0" bottom="1"/>
                     <Anchors>
                         <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="-60" y="50"/>
@@ -260,7 +260,7 @@
                 <Texture parentKey="portrait" alphaMode="BLEND" file="Interface\AddOns\GW2_UI\textures\asd.png">
                     <Size x="58" y="58"></Size>
                 </Texture>
-                <Texture parentKey="threattabbg" file="Interface/AddOns/GW2_UI/textures/units/unittab.png" alpha="0.0">
+                <Texture parentKey="threattabbg" file="Interface\AddOns\GW2_UI\textures\units\unittab.png" alpha="0.0">
                     <Size x="40" y="33"/>
                     <TexCoords top="1" bottom="0" left="0" right="1" />
                     <Anchors>
@@ -269,14 +269,14 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="2">
-                <Texture parentKey="healthbarBackground" file="Interface/AddOns/GW2_UI/textures/uistuff/statusbar.png">
+                <Texture parentKey="healthbarBackground" file="Interface\AddOns\GW2_UI\textures\uistuff\statusbar.png">
                     <Size x="213" y="13"/>
                     <Anchors>
                         <Anchor point="RIGHT" relativeKey="$parent.portrait" relativePoint="LEFT" x="-4" y="0"></Anchor>
                     </Anchors>
                     <Color r="1" g="1" b="1" a="0"></Color>
                 </Texture>
-                <Texture parentKey="castingbarBackground" file="Interface/AddOns/GW2_UI/textures/units/castingbarsdf.png">
+                <Texture parentKey="castingbarBackground" file="Interface\AddOns\GW2_UI\textures\units\castingbarsdf.png">
                     <Size x="215" y="15"/>
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeKey="$parent.powerbarContainer" relativePoint="BOTTOMLEFT" x="-2" y="-1"></Anchor>
@@ -286,7 +286,7 @@
                 </Texture>
             </Layer>
             <Layer level="ARTWORK" textureSubLevel="5">
-                <Texture file="Interface/AddOns/GW2_UI/textures/units/targetportraitinner.png">
+                <Texture file="Interface\AddOns\GW2_UI\textures\units\targetportraitinner.png">
                     <Size x="65" y="65"></Size>
                     <Anchors>
                         <Anchor point="CENTER" relativeKey="$parent.portrait" relativePoint="CENTER"></Anchor>
@@ -300,7 +300,7 @@
                         <Anchor point="TOPLEFT" relativeKey="$parent.portrait" relativePoint="TOPLEFT" x="-2" y="15"></Anchor>
                     </Anchors>
                 </Texture>
-                <Texture parentKey="prestigebg" file="Interface/AddOns/GW2_UI/textures/units/prestigebackground.png">
+                <Texture parentKey="prestigebg" file="Interface\AddOns\GW2_UI\textures\units\prestigebackground.png">
                     <Size x="28" y="28"/>
                     <Anchors>
                         <Anchor point="CENTER" relativeKey="$parent.prestigeString" relativePoint="CENTER" x="0" y="0"></Anchor>
@@ -354,7 +354,7 @@
                 </Anchors>
             </Frame>
             <StatusBar parentKey="castingbarNormal" inherits="GwStatusBarBar" mixin="GwCastingBarMixin">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/units/castingbars/yellow-norm.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\units\castingbars\yellow-norm.png"/>
                 <Size x="211" y="13"/>
                 <Anchors>
                     <Anchor point="LEFT" relativeKey="$parent.castingbarBackground" relativePoint="LEFT" x="2" y="0"></Anchor>
@@ -388,7 +388,7 @@
     <Frame name="GwHealthBarTemplateRetailTemplate" virtual="true">
         <Frames>
             <StatusBar parentKey="health" inherits="GwStatusBarBackground">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/bartextures/statusbar.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\bartextures\statusbar.png"/>
                 <Size x="88" y="88"/>
                 <Anchors>
                     <Anchor point="TOPLEFT" relativePoint="TOPLEFT"/>
@@ -421,18 +421,18 @@
             </StatusBar>
 
             <StatusBar parentKey="healPrediction">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png"/>
                 <Size x="88" y="88"/>
 
             </StatusBar>
 
             <StatusBar parentKey="damageAbsorb">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/bartextures/absorb.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\bartextures\absorb.png"/>
                 <Size x="88" y="88"/>
             </StatusBar>
 
             <StatusBar parentKey="healAbsorb">
-                <BarTexture parentKey="internalBar" file="Interface/AddOns/GW2_UI/textures/bartextures/antiheal.png"/>
+                <BarTexture parentKey="internalBar" file="Interface\AddOns\GW2_UI\textures\bartextures\antiheal.png"/>
                 <Size x="88" y="88"/>
             </StatusBar>
         </Frames>

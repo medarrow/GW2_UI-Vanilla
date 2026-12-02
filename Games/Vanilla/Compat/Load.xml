@@ -1,0 +1,11 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- Vanilla 1.12.1 + ClassicAPI: compatibility layer, loaded before the libraries and the core -->
+    <Script file="api.lua"/>
+    <Script file="generated.lua"/>
+    <Script file="widgets.lua"/>
+    <Script file="textures.lua"/>
+    <Script file="secure.lua"/>
+    <Script file="xmlcolors.lua"/>
+    <Script file="frames.lua"/>
+    <Include file="templates.xml"/>
+</Ui>

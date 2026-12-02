@@ -24,8 +24,8 @@
                 <Anchors>
                     <Anchor point="LEFT" relativePoint="LEFT" x="5"/>
                 </Anchors>
-                <NormalTexture file="Interface/AddOns/GW2_UI/textures/uistuff/checkbox.png"/>
-                <CheckedTexture file="Interface/AddOns/GW2_UI/textures/uistuff/checkboxchecked.png"/>
+                <NormalTexture file="Interface\AddOns\GW2_UI\textures\uistuff\checkbox.png"/>
+                <CheckedTexture file="Interface\AddOns\GW2_UI\textures\uistuff\checkboxchecked.png"/>
             </CheckButton>
         </Frames>
     </Button>
@@ -53,12 +53,12 @@
                     <Anchor point="RIGHT" relativePoint="RIGHT" x="-60"/>
                 </Anchors>
                 <HitRectInsets left="0" right="0" top="-10" bottom="-10"/>
-                <ThumbTexture file="Interface/AddOns/GW2_UI/textures/uistuff/sliderhandle.png">
+                <ThumbTexture file="Interface\AddOns\GW2_UI\textures\uistuff\sliderhandle.png">
                     <Size x="16" y="16"/>
                 </ThumbTexture>
                 <Layers>
                     <Layer>
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/sliderbg.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\sliderbg.png">
                             <Size y="12"/>
                             <Anchors>
                                 <Anchor point="LEFT" relativePoint="LEFT" x="2" y="0"/>
@@ -117,7 +117,7 @@
                 </Anchors>
                 <Layers>
                     <Layer level="BACKGROUND">
-                        <Texture file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar-bg.png">
+                        <Texture file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar-bg.png">
                             <Anchors>
                                <Anchor point="TOPLEFT" relativePoint="TOPLEFT"/>
                                 <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT"/>
@@ -125,7 +125,7 @@
                         </Texture>
                     </Layer>
                     <Layer level="ARTWORK" textureSubLevel="2">
-                        <Texture parentKey="bg" file="Interface/AddOns/GW2_UI/textures/uistuff/gwstatusbar.png">
+                        <Texture parentKey="bg" file="Interface\AddOns\GW2_UI\textures\uistuff\gwstatusbar.png">
                             <Anchors>
                                 <Anchor point="TOPLEFT" relativePoint="TOPLEFT" x="1" y="-1"/>
                                 <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" x="-1" y="1"/>
@@ -347,7 +347,7 @@
                         <Anchor point="LEFT" x="12" y="-6"/>
                     </Anchors>
                 </FontString>
-                <Texture parentKey="seperator" file="Interface/AddOns/GW2_UI/textures/hud/levelreward-sep.png">
+                <Texture parentKey="seperator" file="Interface\AddOns\GW2_UI\textures\hud\levelreward-sep.png">
                     <Color r="1" g="1" b="1" a="0.65"/>
                     <Size x="360" y="2"></Size>
                     <TexCoords left="0.5" right="1" top="0" bottom="1"/>
@@ -431,7 +431,7 @@
                         <Anchor point="LEFT" x="15" y="-2"/>
                     </Anchors>
                 </FontString>
-                <Texture parentKey="seperator" file="Interface/AddOns/GW2_UI/textures/hud/levelreward-sep.png">
+                <Texture parentKey="seperator" file="Interface\AddOns\GW2_UI\textures\hud\levelreward-sep.png">
                     <Color r="1" g="1" b="1" a="0.45"/>
                     <Size x="300" y="1"></Size>
                     <TexCoords left="0.5" right="1" top="0" bottom="1"/>

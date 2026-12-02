@@ -52,3 +52,13 @@ Temporary Items
 .vscode
 .claude
 GAMEPAD_PLAN.md
+
+# Vanilla port tooling: reference checkouts and analysis output
+tools/vanilla/work/
+
+# Claude session worklog (local only)
+Claude-Worklog.md
+
+# Vanilla port: TGA files converted for the 1.12 client by tools/vanilla_textures.py (build output; the
+# textures upstream already tracks stay tracked)
+*.tga

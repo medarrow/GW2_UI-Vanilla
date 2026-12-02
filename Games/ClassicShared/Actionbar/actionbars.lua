@@ -176,10 +176,13 @@ local function setActionButtonStyle(buttonName, noBackDrop, isStanceButton, isPe
     if _G[buttonName .. "FloatingBG"] then
         _G[buttonName .. "FloatingBG"]:SetTexture(nil)
     end
-    if _G[buttonName .. "NormalTexture"] then
-        _G[buttonName .. "NormalTexture"]:SetTexture(nil)
-        _G[buttonName .. "NormalTexture"]:SetAlpha(0)
+    local normalTexture = _G[buttonName .. "NormalTexture"]
+    if normalTexture and normalTexture.GetObjectType and normalTexture:GetObjectType() == "Texture" then
+        normalTexture:SetTexture(nil)
+        normalTexture:SetAlpha(0)
     end
+    -- 1.12 ActionButton_Update sets blizzards slot art again on every update (Games/Vanilla/vanilla.lua clears it)
+    btn.gwHideNormalTexture = true
     if _G[buttonName .. "NormalTexture2"] then
         _G[buttonName .. "NormalTexture2"]:SetTexture(nil)
         _G[buttonName .. "NormalTexture2"]:SetAlpha(0)
@@ -501,6 +504,21 @@ end
 
 local function updateMultiBar(lm, barName, buttonName, actionPage, state)
     local multibar = _G[barName]
+    -- MultiBar5-7 only exist on Era 1.15+; the Vanilla 1.12 flavor has four extra bars: an inert, hidden bar
+    if not multibar then
+        local stub = CreateFrame("Frame", nil, GW.HiddenFrame)
+        stub.gw_Buttons = {}
+        for i = 1, 12 do
+            local button = CreateFrame("Frame", nil, stub)
+            button.cooldown = CreateFrame("Frame", nil, button)
+            stub.gw_Buttons[i] = button
+        end
+        stub.gw_FadeOut = stub:CreateAnimationGroup()
+        stub.gw_FadeIn = stub:CreateAnimationGroup()
+        stub.gw_IsEnabled = false
+        stub:Hide()
+        return stub
+    end
     local settings = GW.settings.actionbars.bars[barName]
     local used_width = 0
     local used_height = settings.size

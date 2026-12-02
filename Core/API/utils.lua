@@ -294,7 +294,9 @@ local function SecureGameMenuLogoutButtons()
         end
     end
 
-    hooksecurefunc(GameMenuFrame, "InitButtons", PlaceOverlays)
+    if GameMenuFrame.InitButtons then
+        hooksecurefunc(GameMenuFrame, "InitButtons", PlaceOverlays)
+    end
     GameMenuFrame:HookScript("OnHide", function()
         if not InCombatLockdown() then
             ReleaseOverlays()
@@ -435,6 +437,16 @@ local function SetPointsRestricted(frame)
 end
 GW.SetPointsRestricted = SetPointsRestricted
 
+local COIN_GOLD = "|TInterface/AddOns/GW2_UI/textures/icons/coins.png:12:12:0:0:64:32:22:42:1:20|t"
+local COIN_SILVER = "|TInterface/AddOns/GW2_UI/textures/icons/coins.png:12:12:0:0:64:32:43:64:1:20|t"
+local COIN_COPPER = "|TInterface/AddOns/GW2_UI/textures/icons/coins.png:12:12:0:0:64:32:0:21:1:20|t"
+if GW.Vanilla then
+    -- ClassicAPI draws only a sliver of the cropped coins.png; its own coins come from the 1.12 money sprite
+    COIN_GOLD = "|TInterface\\MoneyFrame\\UI-MoneyIcons:12:12:2:0:4:1:0:1:0:1|t"
+    COIN_SILVER = "|TInterface\\MoneyFrame\\UI-MoneyIcons:12:12:2:0:4:1:1:2:0:1|t"
+    COIN_COPPER = "|TInterface\\MoneyFrame\\UI-MoneyIcons:12:12:2:0:4:1:2:3:0:1|t"
+end
+
 -- hideEmptyUnits drops the zero silver and copper, like blizzards price tags
 local function FormatMoneyForChat(amount, hideEmptyUnits)
     local str, coppercolor, silvercolor, goldcolor = "", "|cffb16022", "|cffaaaaaa", "|cffddbc44"
@@ -447,13 +459,13 @@ local function FormatMoneyForChat(amount, hideEmptyUnits)
     local showCopper = copper > 0 or not hideEmptyUnits or value == 0
 
     if gold > 0 then
-        str = format("%s%s |r|TInterface/AddOns/GW2_UI/textures/icons/coins.png:12:12:0:0:64:32:22:42:1:20|t%s", goldcolor, GW.GetLocalizedNumber(gold), (showSilver or showCopper) and " " or "")
+        str = format("%s%s |r%s%s", goldcolor, GW.GetLocalizedNumber(gold), COIN_GOLD, (showSilver or showCopper) and " " or "")
     end
     if showSilver then
-        str = format("%s%s%d |r|TInterface/AddOns/GW2_UI/textures/icons/coins.png:12:12:0:0:64:32:43:64:1:20|t%s", str, silvercolor, silver, (copper > 0 or gold > 0) and showCopper and " " or "")
+        str = format("%s%s%d |r%s%s", str, silvercolor, silver, COIN_SILVER, (copper > 0 or gold > 0) and showCopper and " " or "")
     end
     if showCopper then
-        str = format("%s%s%d |r|TInterface/AddOns/GW2_UI/textures/icons/coins.png:12:12:0:0:64:32:0:21:1:20|t", str, coppercolor, copper)
+        str = format("%s%s%d |r%s", str, coppercolor, copper, COIN_COPPER)
     end
 
     return str
@@ -683,6 +695,37 @@ local function CommaValue(n)
     return left .. (num:reverse():gsub("(%d%d%d)", "%1,"):reverse()) .. right
 end
 GW.CommaValue = CommaValue
+
+-- the size of a frame in the units of its GetLeft/GetTop and SetPoint offsets. On 1.12 (ClassicAPI) GetWidth and
+-- GetHeight of a frame sized by its anchors (UIParent, full screen overlays) come multiplied by its effective
+-- scale; ClassicAPI's GetUnscaledSize gives the layout size. The other clients return that from GetSize.
+-- A frame with a set size AND anchors that stretch it (a template size the anchors override) returns the set size
+-- from both on 1.12, so its laid out edges come first there.
+local function GetUnscaledSize(frame)
+    if GW.Vanilla and frame.GetLeft then
+        local left, right, bottom, top = frame:GetLeft(), frame:GetRight(), frame:GetBottom(), frame:GetTop()
+        if left and right and bottom and top then
+            return right - left, top - bottom
+        end
+    end
+    if frame.GetUnscaledSize then
+        local width, height = frame:GetUnscaledSize()
+        -- not laid out yet (hidden, just created): a frame without a set size reports its anchor size times its
+        -- effective scale from GetWidth
+        if GW.Vanilla and (width == 0 or height == 0) and frame.GetEffectiveScale then
+            local scale = frame:GetEffectiveScale()
+            if scale and scale > 0 then
+                if width == 0 and frame:GetWidth(true) == 0 then width = frame:GetWidth() / scale end
+                if height == 0 and frame:GetHeight(true) == 0 then height = frame:GetHeight() / scale end
+            end
+        end
+        return width, height
+    end
+    return frame:GetSize()
+end
+GW.GetUnscaledSize = GetUnscaledSize
+GW.GetUnscaledWidth = function(frame) return (GetUnscaledSize(frame)) end
+GW.GetUnscaledHeight = function(frame) return select(2, GetUnscaledSize(frame)) end
 
 local function RoundInt(v)
     if v == nil then
@@ -1963,6 +2006,11 @@ local function AddMenuSliderDescription(rootDescription, config)
     frameElement:SetCanSelect(false)
     frameElement:SetSelectionIgnored()
     frameElement:AddInitializer(function(frame)
+        if GW.Vanilla then
+            -- ClassicAPI's menu measures the row after it stretched it to the menu width on the previous
+            -- layout, so every refresh (a checkbox click) would make the menu wider; start from the template width
+            frame:SetWidth(220)
+        end
         if frame.title then
             frame.title:SetText("")
         end
@@ -2187,4 +2235,12 @@ function GW.SetStrikeLines(text, shown)
     for i = numLines + 1, #lines do
         lines[i]:Hide()
     end
+end
+
+-- the name of primary stat i (1 = strength ... 5 = spirit); 1.12's global strings count from 0
+function GW.GetStatName(i)
+    if GW.Vanilla then
+        return _G["SPELL_STAT" .. (i - 1) .. "_NAME"] or ""
+    end
+    return _G["SPELL_STAT" .. i .. "_NAME"] or ""
 end
