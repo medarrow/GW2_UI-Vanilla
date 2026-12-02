@@ -1,3 +1,52 @@
+# GW2 UI for Vanilla 1.12.1 (ClassicAPI) - WORK IN PROGRESS
+
+> [!WARNING]
+> **This is an early, unofficial work in progress. Expect bugs, Lua errors, missing skins and unfinished
+> features.** It is tested on one character on one server, not in raids, groups or most of the world. Please
+> do not report problems with this port to the GW2 UI authors: it is not their code. Use this repository's
+> [Issues](https://github.com/medarrow/GW2_UI-Vanilla/issues) instead.
+
+This fork backports [GW2 UI](https://github.com/Mortalknight/GW2_UI) to the **1.12.1 client** with the
+[ClassicAPI](https://github.com/brues-code/ClassicAPI) dll, developed and tested on a Turtle WoW based
+server (1.18.1 client). The Blizzard clients keep using the original `GW2_UI.toc`; a 1.12.1 client with
+ClassicAPI reads `GW2_UI_ClassicAPI.toc`, which loads the Classic Era code plus the compatibility layer in
+`Games/Vanilla`.
+
+### Requirements
+
+- A 1.12.1 client (stock or Turtle WoW based) with **ClassicAPI** installed. Without it the addon does not load.
+
+### Install
+
+1. Download the zip from [Releases](https://github.com/medarrow/GW2_UI-Vanilla/releases) (not the "Code" button:
+   the repository does not contain the converted textures the 1.12 client needs).
+2. Extract it so that you get `Interface/AddOns/GW2_UI/GW2_UI_ClassicAPI.toc`.
+3. Log in; GW2 UI's setup window opens on the first start.
+
+### State
+
+Works in game: HUD, action bars, unit frames, bags and bank, character window (paperdoll, reputation, skills,
+honor), talents, spell book, quest log and objectives tracker, chat, tooltips, minimap, mail, vendor, trainer,
+gossip and quest dialogs, GW2 UI settings.
+
+Known problems and gaps (not a full list):
+
+- The game can crash on logout (inside ClassicAPI, not fixable in the addon).
+- Several skins and modules of the newer clients are turned off on 1.12 (`/gw2vanilla` lists them).
+- Not tested yet: groups and raids, combat details, loot rolls, auction house, flight map, Turtle WoW specific
+  windows (transmog, barbershop, guild bank), death and resurrection.
+- Some text uses narrow spaces in GW2 UI's font on 1.12.
+
+### Building from source
+
+The 1.12 client reads only uncompressed TGA and BLP textures. `tools/vanilla_textures.py` converts the PNG/TGA
+textures for it (the converted files are build output and are not committed). `Games/Vanilla/README.md`
+documents the compatibility layer and the 1.12 quirks it works around.
+
+---
+
+*Original GW2 UI README below.*
+
 # GW2 UI
 
 **A complete, hand-painted interface replacement inspired by Guild Wars 2. Modular: turn off any part you don't need, the rest stays intact.**
